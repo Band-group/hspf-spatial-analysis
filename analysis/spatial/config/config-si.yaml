@@ -2,7 +2,6 @@
 name: "si"
 data:
    pf:
-      v5: "input/hbs-pf-v5.sqlite"
       pf8-version: "input/hbs-pf-pf8.sqlite"
 params:
    pf_data_version:
