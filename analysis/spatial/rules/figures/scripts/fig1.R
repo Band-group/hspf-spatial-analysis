@@ -21,6 +21,14 @@ echo <- function(message, ...) {
 	cat(sprintf(message, ...))
 }
 
+# Function to crop and resample a raster (align one raster to another)
+crop_and_resample_raster <- function( poly, spdomain, rgrid ) {
+	mfilter <- terra::crop(poly, vect(spdomain))
+	mfilter <- terra::mask(mfilter, vect(spdomain))
+	mfilter <- resample(mfilter, rgrid, method = "bilinear")
+	project(mfilter, rgrid)
+}
+
 # Packages required
 required_libs <- c("dplyr", "tidyr", "ggplot2", "gridExtra", "ggspatial", "viridis",
 									 "rnaturalearth", "sf", "raster", "ggpubr", "RSQLite",
@@ -73,7 +81,7 @@ grid$longitude = sf::st_coordinates( grid$centroid )[,1]
 grid$latitude = sf::st_coordinates( grid$centroid )[,2]
 
 pfsf = df2sf(
-	load_pfsf( args$pf ) %>% dplyr::filter(Pfsa1_N > 0 | Pfsa2_N > 0 | Pfsa3_N > 0 | Pfsa4_N > 0),
+	hspfspatial::load_pfsf_wide( args$pf ) %>% dplyr::filter(Pfsa1_N > 0 | Pfsa2_N > 0 | Pfsa3_N > 0 | Pfsa4_N > 0),
 	coords = c('longitude', 'latitude'),
 	crs = 4326
 )
@@ -90,7 +98,7 @@ malariafilter[ malariafilter < 0.001 ] = NA
 malariafilter[ malariafilter > 0.001 ] = 1
 
 # Crop the malaria filter and apply it to mask HbS rasters to malaria-endemic regions
-malariafilter <- cropnresample( malariafilter, world_sf, hbsraster[[1]] )
+malariafilter <- crop_and_resample_raster( malariafilter, world_sf, hbsraster[[1]] )
 hbsmask <- lapply(hbsraster, function(r) r * malariafilter)
 names(hbsmask) <- names(hbsraster)
 
@@ -243,7 +251,7 @@ pfworldmap <- ggplot()  +
 	for (j in 1:length(sp.doms)) {
 		sp.domi <- world_sf[world_sf$name %in% sp.doms[[j]], ]
 		sf::sf_use_s2(FALSE)
-		fig1bhexa <- fig1bplot(
+		fig1bhexa <- hspfspatial::hspf_map_plot(
 			sp.domain = sp.domi,
 			discrete.grid = discrete.grid.hbs,
 			inset = insets[j],
@@ -270,7 +278,7 @@ pfworldmap <- ggplot()  +
 		if(j==1) {
 			fig1bhexafrica <- fig1bhexa
 			if( !is.null( args$africa )) {
-				fig1bhexa_africa <- fig1bplot(
+				fig1bhexa_africa <- hspfspatial::hspf_map_plot(
 					sp.domain = sp.domi,
 					discrete.grid = discrete.grid.hbs,
 					inset = insets[j],
@@ -509,7 +517,7 @@ figure_data <- figure_data %>%
 	echo( "++ HSPF plot started...\n" )
 	max_size = 7;
 	hspf_plot = (
-		plot_hspf(
+		hspfspatial::plot_hspf(
 			args$pfsa1_fit,			
 			uncertainty = "simple",
             max_size = max_size,	
@@ -533,7 +541,7 @@ figure_data <- figure_data %>%
 	echo( "++ HSPF plot 2 (Pfsa3) started...\n" )
 	# Use the Pfsa3 variant of the hspf fit file
 	hspf_plot_2 = (
-		plot_hspf(
+		hspfspatial::plot_hspf(
 			args$pfsa3_fit,
 			uncertainty = "simple",
 			show_tzadf = FALSE

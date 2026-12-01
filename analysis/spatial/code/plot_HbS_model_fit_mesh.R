@@ -1,4 +1,5 @@
 library( argparse )
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -31,7 +32,6 @@ parse_arguments <- function() {
 args = parse_arguments()
 print( args )
 
-source( 'code/functions.R' )
 library( ggplot2 )
 library( sf )
 library( inlabru )
@@ -39,7 +39,6 @@ library( inlabru )
 #libraries = c( "INLA", "sf", "geodata", "sn", "inlabru","parallel")
 #lapply( libraries, library, character.only = TRUE, quietly = TRUE )
 #sf::sf_use_s2(FALSE) 
-#source( 'code/priors.R' ) # Moved here so there is one definition
 
 world_sf = load.entry.from.Rdata( "geodata/naturalearthdata.Rdata", "world_sf" )
 continents_sf = load.entry.from.Rdata( "geodata/naturalearthdata.Rdata", "continents_sf" )

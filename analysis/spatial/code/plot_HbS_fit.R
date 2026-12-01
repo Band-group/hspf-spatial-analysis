@@ -12,6 +12,7 @@ library( ggtext ) # to add part of the legend title in bold
 library( scales) # to squish colour fill of HbS frequency
 library( patchwork ) # to compose main panels (a,b) with regional inset panels (c-f)
 library( ggrepel ) # to label countries in the c-f insets without overlap
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -51,8 +52,6 @@ parse_arguments <- function() {
 }
 
 args = parse_arguments()
-
-source('code/functions.R')
 
 echo( "++ Loading fit/predictions from %s...\n", args$fit_predictions )
 predictions = readRDS( args$fit_predictions )

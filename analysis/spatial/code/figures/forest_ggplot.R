@@ -40,13 +40,6 @@ parse_arguments <- function() {
 
 source( "code/figures/fig1_impl.R" )
 
-# Generalised link function
-gl = function( v, parameters ) {
-	x = parameters[['intercept']] + parameters[['beta']]*v
-	nu = exp( parameters[['log_nu']] )
-	return( 1/(1 + exp(-x))^(1/nu))
-}
-
 args = parse_arguments()
 print( args )
 #test
@@ -79,7 +72,7 @@ area_mapping <- tibble::tibble(
 res = (
 	load.forestplot.data( area_mapping$area, template = args$input_template )
 	%>% mutate(
-		slope =	gl( 0.2, pick( intercept, beta, log_nu)) - gl( 0.1, pick( intercept, beta, log_nu ))
+		slope =	hspfspatial::gl( 0.2, pick( intercept, beta, log_nu)) - hspfspatial::gl( 0.1, pick( intercept, beta, log_nu ))
 	)
 )
 

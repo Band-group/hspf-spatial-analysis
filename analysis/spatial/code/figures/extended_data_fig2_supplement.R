@@ -49,7 +49,7 @@ if( is.null( args )) {
 			)
 			print( filename )
 			hspf_plots[[sprintf( "%s-area=%s", locus, area )]] = (
-				plot_hspf(
+				hspfspatial::plot_hspf(
 					filename,
 					uncertainty = "simple",
 					xlim = c( 0.025, 0.275 ),

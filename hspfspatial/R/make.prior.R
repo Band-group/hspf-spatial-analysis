@@ -1,4 +1,22 @@
-
+#' Make a prior specification for the HbS model fit 
+#'
+#' @description
+#' Make a prior specification for the HbS model fit with a PC prior specification.
+#' Parameters can be fixed to values, or NA to be learnt.
+#'
+#' @param Prange Input P(range) parameter, can be NA
+#' @param Psigma Input P(sigma) parameter, can be NA
+#' @param r0 Input r0 parameter
+#' @param sigma0 Input sigma0 parameter
+#' @param covariate.prec Precision (1/variance) of covariate effects
+#' @param intercept.prec Precision (1/variance) of model intercept
+#' @param covariates Vector of names of covariates, or NULL
+#' @param iid Should the model include a random iid term?
+#'
+#' @return A data frame reflecting the prior spec.
+#'
+#' @export
+#'
 make.prior <- function(
 	Prange, Psigma,
 	r0, sigma0,

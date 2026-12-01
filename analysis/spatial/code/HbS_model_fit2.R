@@ -92,11 +92,9 @@ args = parse_arguments()
 print( args )
 
 #install packages
-source( 'code/functions.R' )
-libraries = c( "INLA", "sf", "geodata", "sn", "parallel") #"inlabru",
+libraries = c( "hspfspatial", "INLA", "sf", "geodata", "sn", "parallel") #"inlabru",
 lapply( libraries, library, character.only = TRUE, quietly = TRUE )
 sf::sf_use_s2(FALSE) 
-source( 'code/priors.R' ) # Moved here so there is one definition
 
 #INLA:::inla.dynload.workaround()
 
@@ -107,7 +105,7 @@ source( 'code/priors.R' ) # Moved here so there is one definition
 
 stopifnot( all( args$model_options == '+iid' ))
 
-prior = make.prior(
+prior = hspfspatial::make.prior(
 	Prange = args$Prange,
 	Psigma = args$Psigma,
 	r0 = args$r0,

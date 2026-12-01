@@ -1,6 +1,8 @@
 library( dplyr )
 library( argparse )
 library( scales )
+library( hspfspatial )
+
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
 }
@@ -49,11 +51,12 @@ if( is.null( args )) {
 #	args$HbS_aggregated = "output/HbS/fixed-r0=25.0-sigma0=0.6-fc=none/aggregated/grid-type=hexagon-size=1-area=africa.tsv"
 	args$fit = "output/pf=pf8-version/hspf/fixed-r0=25.0-sigma0=0.6-fc=none/grid-type=hexagon-size=1/Pfsa1/Pfsa1-model=bym2+fc=none-200km-area=africa-min_N=0.rds"
 }
-source('code/functions.R')
+
 source( 'code/figures/fig1_impl.R' )
+
 fit = readRDS( args$fit )
 p = (
-	plot_hspf(
+	hspfspatial::plot_hspf(
 		args$fit,
 		uncertainty = switch( args$show_fit, yes = "simple", no = "none" ),
 		show_fit_line = (args$show_fit == "yes" ),

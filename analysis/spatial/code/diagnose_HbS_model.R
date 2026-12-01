@@ -1,4 +1,5 @@
 library( argparse )
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -77,16 +78,11 @@ print( args )
 
 library( RSQLite )
 library( ggplot2 )
-#library( scico )
 library( scales )
-#library( fasterize )
 library( DBI )
 library( dplyr)
 library( stringr)
-#library( ggpubr)
 library( cowplot)
-source( 'code/Functions.R' )
-source( 'code/Priors.R' )
 
 echo( "++ Welcome to insample_diagnosis.R" )
 echo( "++ Loading packages..." )

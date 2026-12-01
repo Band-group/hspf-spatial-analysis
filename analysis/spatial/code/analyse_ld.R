@@ -1,7 +1,7 @@
 library(sf)
 library(dplyr)
+library( hspfspatial )
 
-source( 'code/functions.R')
 palette = country.colours()
 
 X = readr::read_tsv( "output/pf/aggregated/grid-type=hexagon-size=1-division=none-area=global.tsv" )

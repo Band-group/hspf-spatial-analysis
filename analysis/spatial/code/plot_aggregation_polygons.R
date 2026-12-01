@@ -2,6 +2,7 @@ library( argparse )
 library( dplyr )
 library( sf )
 library( magrittr )
+library( hspfspatial )
 
 load.entry.from.Rdata <- function( filename, what ) {
   env = new.env()
@@ -57,9 +58,6 @@ print( args )
 
 #output path (without .rds)
 outputpath <- gsub("\\.rds$", "", args$output)
-
-#install packages
-source( 'code/functions.R' )
 
 echo( "++ Loading world from %s\n", args$world )
 world_sf = load.entry.from.Rdata( args$world, "world_sf" )

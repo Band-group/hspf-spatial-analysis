@@ -5,6 +5,7 @@ library( viridis )
 library( gridExtra )
 library( argparse )
 library( hspfspatial )
+
 source( "code/figures/fig1_impl.R" )
 
 parse_arguments <- function() {
@@ -15,6 +16,18 @@ parse_arguments <- function() {
 	parser$add_argument("--ld2way", type = "character", help = "Path to ld input file", required = TRUE )
 	parser$add_argument("--ld3way", type = "character", help = "Path to 3-way ld input file, include '{area}' for area", required = TRUE )
 	return( parser$parse_args() )
+}
+
+custom_round_sample_sizes <- function(x) {
+	if (x < 100) {
+		round(x, 0)
+	} else if (x < 1000) {
+		round(x, -1)
+	} else if (x < 10000) {
+		round(x, -2)
+	} else {
+		round(x, -3)
+	}
 }
 
 args = parse_arguments()
@@ -51,7 +64,7 @@ levels( ld2$country )[ which( levels( ld2$country ) == 'Democratic Republic of t
 levels( ld2$country )[ which( levels( ld2$country ) == 'United Republic of Tanzania' )] = "Tanzania"
 names(palette) = levels( ld2$country )
 
-pfsizebreaks <- unique(sapply(exp(seq(0, log(max(ld2$N, na.rm = TRUE)), length.out = 6)), custom_round))
+pfsizebreaks <- unique(sapply(exp(seq(0, log(max(ld2$N, na.rm = TRUE)), length.out = 6)), custom_round_sample_sizes))
 
 lines2way = tibble(
 	`f++` = seq( from = 0.02, to = 0.6, by = 0.01 )

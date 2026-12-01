@@ -1,4 +1,5 @@
 library( argparse )
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -37,8 +38,6 @@ parse_arguments <- function() {
 }
 
 args = parse_arguments()
-
-source('code/functions.R')
 
 library( sf ); sf::sf_use_s2(FALSE) 
 library( dplyr )
