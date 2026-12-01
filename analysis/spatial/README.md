@@ -51,7 +51,7 @@ To replicate the analysis, you also need to create a `geodata/` folder (excluded
 
 A .zip file of the folder geodata (772 Mb zipped, 1.74 Gb unzipped) is available here:
 
-[geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
+[https://bandgroup.org/resource/12/geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
 
 To install, you could use this:
 ```sh
