@@ -1,12 +1,9 @@
 # Snakemake workflow for `analysis/spatial`
 
-This pipeline is organised into folders containing snakemake files that run various workflows. 
+This folder contains a pipeline to implement the main spatial analysis in our manuscript.
+It is organised into folders containing snakemake files that run various workflows. 
 
-To ease the replication process a master file named **master.snakefile** calls snakefiles to run different modules or group of tasks as follows:
-- [`rules/grid.snakefile`](rules/grid.snakefile): which generates global spatial polygons and grids
-- [`rules/hbs.snakefile`](rules/hbs.snakefile): computes global HbS frequency surfaces using R-INLA.
-- [`rules/hspf.snakefile`](rules/hspf.snakefile): implements the main regression models for *Pf* allele frequencies, as described in the paper
-- [`rules/figures.snakefile`](rules/figures.snakefile): generates figure components for the manusript
+The entry point is `master.snakefile`, which imports the other analysis.
 
 The input HbS data for this pipeline can be found in [`input/cleanHbSdata.csv`](input/cleanHbSdata.csv) and the input *Pf* data can be found in [`input/hbs-pf-v8.sqlite`](input/hbs-pf-v8.sqlite).
 
