@@ -5,6 +5,7 @@ rule create_figure2:
 		fit = partially_expand(
 			rules.fit_hspf_in_areas.output.rds,
 			r0               = '25.0',
+			hbs_model_type   = 'fixed',
 			sigma0           = '0.6',
 			hbs_covariates   = 'none',
 			type             = 'hexagon',

@@ -402,7 +402,9 @@ if( length( unique( dataplot$locus )) == 1 ) {
 	)
 }
 
-print(p)
+# print(p)
+
+readr::write_tsv( dataplot, file = stringr::str_replace( args$output, ".pdf", ".source_data.tsv.gz" ))
 ggsave( p, file = args$output, width = geom$width, height = geom$height, create.dir = TRUE )
 
 print( range( dataplot$N, na.rm = T ))

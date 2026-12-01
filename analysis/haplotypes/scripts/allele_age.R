@@ -228,14 +228,45 @@ parameters = (
 	print( summary )
 }
 
+# Figure source data
+(
+	figure_source_data = (
+		downsampled
+		%>% filter(
+			Ne == 50000
+			# Only use pairs where at least one has the + allele
+			& (i.Pfsa + j.Pfsa > 0)
+		)
+		%>% arrange( mitoses.per.generation, between, estimate )
+		%>% select(
+			locus,
+			chromosome                   = "Pf3d7_02_v3",
+			start                        = args$start,
+			end                          = args$end,
+			mutation_rate_per_mitosis    = mu.per.mitosis,
+			mitoses_per_generation       = mitoses.per.generation,
+			Ne,
+			mutation_rate_per_generation = mu.per.generation,
+			theta,
+			sample1                      = i,
+			sample2                      = j,
+			`sample1_Pfsa+_genotype`     = i.Pfsa,
+			`sample2_Pfsa+_genotype`     = j.Pfsa,
+			comparison_type              = "pairtype",
+			time_in_generations = time,
+			lower = time.lower,
+			upper = time.upper
+		)
+	)
+)
+
 p = (
 	ggplot(
 		data = (
 			downsampled
-			# Only use concordant pairs where at least one has the `+` allele
 			%>% filter(
 				Ne == 50000
-			# Only use concordant pairs where at least one has the `+` allele
+				# Only use pairs where at least one has the + allele
 				& (i.Pfsa + j.Pfsa > 0)
 			)
 			%>% arrange( mitoses.per.generation, between, estimate )

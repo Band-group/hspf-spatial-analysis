@@ -1,6 +1,7 @@
 library( dplyr )
 library( sf )
 library( hspfspatial )
+library( writexl )
 
 sf::sf_use_s2( FALSE )
 
@@ -122,8 +123,8 @@ read.simulation.snapshots = function( filenames, extent, crs ) {
 	return( sims )
 }
 
-#	breaks = c( -0.01, seq( from = 0.01, to = 0.05, by = 0.01 ), seq( from = 0.1, to = 1, by = 0.1 ))
-#	break.names = sprintf( "<%.0f%%", breaks[-1] * 100 )
+# breaks = c( -0.01, seq( from = 0.01, to = 0.05, by = 0.01 ), seq( from = 0.1, to = 1, by = 0.1 ))
+# break.names = sprintf( "<%.0f%%", breaks[-1] * 100 )
 
 args = list(
 	# we will plot in polygons, for a laugh
@@ -207,6 +208,60 @@ for( name in names( simulation.filenames )) {
 	)
 	dev.off()
 }
+
+###################################
+# Create figure source data:
+grid$latitude  = sf::st_coordinates(grid$centroid)[,2]
+grid$longitude = sf::st_coordinates(grid$centroid)[,1]
+writexl::write_xlsx(
+	list(
+		fig3c = (
+			tibble::as_tibble( sims$multiplicative$`g=800`$aggregated )
+			%>% left_join( tibble::as_tibble( grid ) %>% select( polygon_id, longitude, latitude ))
+			%>% select(
+				polygon_id,
+				longitude,
+				latitude,
+				country = SOVEREIGNT,
+				`Pfsa--` = mm, `Pfsa-+` = mp, `Pfsa+-` = pm, `Pfsa++` = pp,
+				`Pfsa+.` = p1, `Pfsa.+` = p2,
+				D, r
+			)
+			%>% filter( !is.na( `Pfsa--` ))
+			%>% left_join( tibble::as_tibble( pf.data ) %>% select( polygon_id, `observed_Pfsa++` = `f++` ))
+		),
+		fig3f = purrr::map_dfr(
+			names(sims),
+			function( name ) {
+				purrr::map_dfr(
+					c(
+						"g=1", "g=25", "g=50", "g=75", "g=100",
+						"g=125", "g=150", "g=175", "g=200",
+						"g=225", "g=250", "g=275", "g=300",
+						"g=325", "g=350", "g=375", "g=400",
+						"g=425", "g=450"
+					),
+					function( generation ) {
+						(
+							tibble::as_tibble( sims[[name]][[generation]]$aggregated )
+							%>% select( polygon_id, r )
+							%>% filter( polygon_id %in% pf.data$polygon_id )
+							%>% summarise( mean_r = mean(r, na.rm = T) )
+							%>% transmute(
+								generation = generation,
+								name = name,
+								mean_r = mean_r
+							)
+						)
+					}
+				)
+			}
+		)
+	),
+	path = "output/paper/figure_3_source_data.xlsx"
+)
+###################################
+
 
 {
 	source( "code/figures/simulation_figure_impl.R" )
