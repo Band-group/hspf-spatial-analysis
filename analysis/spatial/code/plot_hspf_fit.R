@@ -52,8 +52,6 @@ if( is.null( args )) {
 	args$fit = "output/pf=pf8-version/hspf/fixed-r0=25.0-sigma0=0.6-fc=none/grid-type=hexagon-size=1/Pfsa1/Pfsa1-model=bym2+fc=none-200km-area=africa-min_N=0.rds"
 }
 
-source( 'code/figures/fig1_impl.R' )
-
 fit = readRDS( args$fit )
 p = (
 	hspfspatial::plot_hspf(

@@ -7,7 +7,8 @@ library(ggdist)
 library(patchwork)
 library(MetBrewer)
 library(scales)
-library( argparse )
+library(argparse)
+library(hspfspatial)
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -37,8 +38,6 @@ parse_arguments <- function() {
 	)
 	return( parser$parse_args() )
 }
-
-source( "code/figures/fig1_impl.R" )
 
 args = parse_arguments()
 print( args )

@@ -54,8 +54,6 @@ if( is.null( args )) {
   args$extended = "input/HbSgooglesheet.csv"
 }
 
-source('code/figures/fig1_impl.R')
-
 #get world map to link continent to datasets
 worldsimple <- geodata::world(resolution=5, level=0, version="latest",path = 'output/summary')
 #pf extent

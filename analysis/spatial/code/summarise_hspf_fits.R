@@ -6,8 +6,6 @@ suppressMessages( library( tibble ))
 suppressMessages( library( tools ))
 suppressMessages( library( hspfspatial ))
 
-source( "code/figures/fig1_impl.R" )
-
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
 }

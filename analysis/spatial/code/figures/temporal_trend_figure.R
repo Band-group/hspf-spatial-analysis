@@ -8,9 +8,6 @@ library( ggtext )
 library( ggrepel)
 library( hspfspatial )
 
-source( "code/figures/fig1_impl.R" )
-
-
 # for testing Andre##################################################################################
 # args <- list()
 # args$loci <- c('Pfsa1')

@@ -205,8 +205,6 @@ make_panel_si <- function(
 	return( p )
 }
 
-source("code/figures/fig2_impl.R")
-
 args <- parse_arguments()
 print(args)
 

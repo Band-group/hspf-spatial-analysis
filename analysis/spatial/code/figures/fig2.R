@@ -203,9 +203,6 @@ p <- p +
   p
 }
 
-source("code/figures/fig1_impl.R")
-source("code/figures/fig2_impl.R")
-
 args <- parse_arguments()
 print(args)
 

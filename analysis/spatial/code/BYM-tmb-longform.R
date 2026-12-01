@@ -158,9 +158,6 @@ parse_arguments <- function() {
 	args = parse_arguments()
 }
 
-# Implementation moved here, for easier editing.
-source( "code/BYM-tmp-impl.R")
-
 if( 0 ) {#is.null( args )) {
 	args = list()
 	args$threads = 1
@@ -322,7 +319,7 @@ if( !is.null( args$covariates )) {
 echo('hi five')
 
 
-result = fitbym_to_posterior_samples(
+result = hspfspatial::fit_hspf_bym_to_posterior_samples(
 	pf %>% filter( in_range == 1 ),
 	hbs, 
 	covariates,

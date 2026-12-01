@@ -6,8 +6,6 @@ library( gridExtra )
 library( argparse )
 library( hspfspatial )
 
-source( "code/figures/fig1_impl.R" )
-
 parse_arguments <- function() {
 	parser <- ArgumentParser( description = 'Create LD Extended Data figure' )
 	parser$add_argument("--output", type = "character", help = "Output pdf filename", required = TRUE )

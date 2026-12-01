@@ -3,7 +3,6 @@ library( argparse )
 library( ggplot2)
 library( ggtext) #for formatting
 library( hspfspatial )
-source( "code/figures/fig1_impl.R" )
 
 ########################
 # CONFIGURATION
@@ -37,7 +36,6 @@ if( is.null( args )) {
 # Load hspf plot data from input template files
 {
 	library( stringr )
-	source( "code/figures/fig1_impl.R" )
 	loci = c( "Pfsa1", "Pfsa2", "Pfsa3", "Pfsa4" )
 	areas = c( "waf", "eaf", "DRC", "DRC+eaf" )
 	hspf_plots = list()
@@ -81,7 +79,6 @@ if( is.null( args )) {
 
 # No map and join DRC+east
 if( 1 ) {
-	source( "code/figures/fig1_impl.R" )
 	library( gridExtra )
 	layout.m = matrix(
 		c(

@@ -1,3 +1,5 @@
+library( hspfspatial )
+
 ################################################################################
 # Figure 1 for manuscript ######################################################
 ################################################################################
@@ -37,11 +39,7 @@ required_libs <- c("dplyr", "tidyr", "ggplot2", "gridExtra", "ggspatial", "virid
 invisible(sapply(required_libs, library, character.only = TRUE))
 
 # Load theme for panel grid (custom functions)
-#source( 'code/functions.R' )
-library( hspfspatial )
 aesthetic = hspfspatial::aesthetic
-
-source( "code/figures/fig1_impl.R" )
 
 grid_name = gsub( "[.]rds$", "", basename( args$grid ))
 args$HbS_aggregated = stringr::str_replace( args$HbS_aggregated, stringr::fixed('[grid]'), grid_name )

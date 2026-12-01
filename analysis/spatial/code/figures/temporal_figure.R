@@ -8,16 +8,6 @@ library( ggtext )
 library( ggrepel)
 library( hspfspatial )
 
-source( "code/figures/fig1_impl.R" )
-
-# for testing Andre##################################################################################
-# args <- list()
-# args$loci <- c('Pfsa1')
-# args$output <- "output/pf=pf8-version/figures/temporal/Pfsa1-temporal-area=africa.pdf"
-# args$pf_aggregated <- 'output/pf=pf8-version/pf/aggregated/grid-type=hexagon-size=1-area=africa-by=year-source.tsv'
-# args$countries <- readr::read_tsv(args$pf_aggregated)
-# args$countries <- unique(args$countries$majority_country)
-
 # #####################################################################################################
 parse_arguments <- function() {
 	parser <- argparse::ArgumentParser( description = 'Plot frequencies over time' )
