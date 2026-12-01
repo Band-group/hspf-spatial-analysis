@@ -17,6 +17,15 @@ In the [`theory/html/hspf-gpu`](./theory/html/hspf-gpu) folder there is also a j
 
 This code is licensed using the BOOST software license - see the enclosed [LICENSE.txt](./LICENSE.txt) file for details.
 
+## Prerequisites
+
+Before getting started please install the `hspfspatial` R package, which you can find in this directory:
+```r
+R CMD INSTALL hspfspatial/
+```
+
+The spatial analysis code uses functions from this package.
+
 ## Structure
 
 Please see the README files in the following subfolders for more information, including installation and prerequisites:
