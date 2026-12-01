@@ -29,19 +29,19 @@ The master snakefile relies on a configuration file that specifies various aspec
 
 Below we describe the major data and scripts for each snakemake workflow:
 - **grid.snakefile**:
-  - generates spatial polygons using [`code/create_aggregation_polygons.R`](code/create_aggregation_polygons.R)
-- **hbs.snakefile**:
+  - generates grids of spatial polygons using [`code/create_aggregation_polygons.R`](code/create_aggregation_polygons.R)
+- **rules/hbs/**:
   - run HbS spatial model: [`code/HbS_model_fit2.R`](code/HbS_model_fit2.R)
   - plot fitted values from HbS model: [`code/plot_HbS_fit.R`](code/plot_HbS_fit.R)
   - aggregate HbS data within spatial polygon: [`code/aggregate_HbS_over_polygons.R`](code/aggregate_HbS_over_polygons.R)
   - aggregate covariate (raster) data within spatial polygon: [`code/aggregate_raster_over_polygons.R`](code/aggregate_raster_over_polygons.R)
   - compare model prediction of HbS model with Piel et al.: [`code/plot_HbS_vs_piel_grid.R`](code/plot_HbS_vs_piel_grid.R)
   - summarise fittend values from HbS model: [`code/summarise_HbS_fits.R`](code/summarise_HbS_fits.R)
-- **pf.snakefile**:
+- **rules/pf/**:
   - aggregate *Pf* genotype counts over grid polygons: [`code/aggregate_pf_over_polygons_longform.R`](code/aggregate_pf_over_polygons_longform.R)
   - aggregate *Pf* two-locus LD over grid polygons: [`code/aggregate_pf_ld_over_polygons_longform.R`](code/aggregate_pf_ld_over_polygons_longform.R)
   - aggregate *Pf* three-locus LD over grid polygons: [`code/aggregate_pf_3wayld_over_polygons_longform.R`](code/aggregate_pf_3wayld_over_polygons_longform.R)
-- **hspf.snakefile**:
+- **rules/hspf**:
   - compiles our template model builder (TMB): [TMB C++ file](code/tmb/bym2.cpp)] and [`code/tmb/compile.R`](code/tmb/compile.R).
   - aggregate covariate (raster) data within spatial polygon: [`code/aggregate_raster_over_polygons.R`](code/aggregate_raster_over_polygons.R).
   - Fits the main HbS-*Pf* spatial regression model: [`code/BYM-tmb-longform.R`](code/BYM-tmb-longform.R)
@@ -49,7 +49,7 @@ Below we describe the major data and scripts for each snakemake workflow:
   - map fitted values from HbS-*Pf* regression model: [`code/plot_hspf_fit_grid.R`](code/plot_hspf_fit_grid.R)
   - summarises fitted values from HbS-*Pf* regression model: [`code/summarise_hspf_fits.R`](code/summarise_hspf_fits.R)
   - put results of the HbS-*Pf*f regression model into supplementary table format: [`code/summary_hspf2excel.R`](code/summary_hspf2excel.R)
-- **figures.snakefile**:
+- **rules/figures**:
   -  Creates manuscript Figure 1 components: [`code/figures/fig1.R`](code/figures/fig1.R)
   -  Figure showing HbS-*Pf* association across for various regions of Africa: [`code/figures/fig2_new.R`](code/figures/fig2_new.R)
   -  Figure showing *Pf* allele frequencies over time: [`code/figures/temporal_figure.R`](code/figures/temporal_figure.R)
