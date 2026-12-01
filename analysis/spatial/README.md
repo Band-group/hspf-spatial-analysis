@@ -1,12 +1,9 @@
 # Snakemake workflow for `analysis/spatial`
 
-This pipeline is organised into folders containing snakemake files that run various workflows. 
+This folder contains a pipeline to implement the main spatial analysis in our manuscript.
+It is organised into folders containing snakemake files that run various workflows. 
 
-To ease the replication process a master file named **master.snakefile** calls snakefiles to run different modules or group of tasks as follows:
-- [`rules/grid.snakefile`](rules/grid.snakefile): which generates global spatial polygons and grids
-- [`rules/hbs.snakefile`](rules/hbs.snakefile): computes global HbS frequency surfaces using R-INLA.
-- [`rules/hspf.snakefile`](rules/hspf.snakefile): implements the main regression models for *Pf* allele frequencies, as described in the paper
-- [`rules/figures.snakefile`](rules/figures.snakefile): generates figure components for the manusript
+The entry point is `master.snakefile`, which imports the other analysis.
 
 The input HbS data for this pipeline can be found in [`input/cleanHbSdata.csv`](input/cleanHbSdata.csv) and the input *Pf* data can be found in [`input/hbs-pf-v8.sqlite`](input/hbs-pf-v8.sqlite).
 
@@ -21,6 +18,18 @@ snakemake -s master.snakefile --configfile config/config-main.yaml --cores 1
 would run the pipeline using 1 core on your local machine. Note that this command line needs to run inside the subfolder `analysis/spatial/`. See the [snakemake documentation](https://snakemake.readthedocs.io/en/stable/) for other ways to run snakemake.
 
 ## Pipeline details
+
+### Pipeline layout
+
+To ease future replication the parts of the pipeline are grouped into different folders under `rules/` as follows:
+- [`rules/grid/`](rules/grid/): which generates global spatial polygons and grids
+- [`rules/hbs/`](rules/hbs/): computes global HbS frequency surfaces using R-INLA.
+- [`rules/pf/`](rules/pf/): implements aggregation and processing of *Pf* data points.
+- [`rules/hspf`](rules/hspf/): implements the main regression models for *Pf* allele frequencies against HbS frequencies, as described in the paper
+- [`rules/figures`](rules/figures/): generates figure components for the manusript
+
+Within each folder, there is a `master.smk` snake file and a set of individual job rules snake files.
+
 ### Configuration
 
 The master snakefile relies on a configuration file that specifies various aspects of what the pipeline will compute.  The config file used for the main analysis in the paper can be found in [`config/config-main.yaml`](config/config-main.yaml).  This includes choices on: the *Pf* dataset used, hyperparameters of the HbS model, the type and size of the grid cells used, a choice of covariates for HbS and *Pf* models, spatial criteria to select *Pf* data, the *Pf* loci of interest, and spatial domains of analysis. The file [`config/config-main.yaml`](config/config-full.yaml) includes a larger set of specifications required to replicate all results presented in the manuscript and supplementary material.
