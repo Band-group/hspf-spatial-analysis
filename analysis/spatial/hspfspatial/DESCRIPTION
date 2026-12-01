@@ -26,7 +26,7 @@ Imports:
 	geodata,
 	furrr,
 	ggplot2, 
-    openxlsx,
+        openxlsx,
 	terra,
 	forcats,
 	ggdist,
