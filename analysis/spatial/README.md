@@ -12,7 +12,7 @@ The input HbS data for this pipeline can be found in [`input/cleanHbSdata.csv`](
 
 There are also additional scripts which were used to prepare the HbS and Pf genotype data for the above analysis.
 
-### Running the pipeline
+## Running the pipeline
 
 To run the pipeline, first follow the [installation instructions below](#pipeline-installation); then a command like
 ```sh
@@ -20,42 +20,11 @@ snakemake -s master.snakefile --configfile config/config-main.yaml --cores 1
 ```
 would run the pipeline using 1 core on your local machine. Note that this command line needs to run inside the subfolder `analysis/spatial/`. See the [snakemake documentation](https://snakemake.readthedocs.io/en/stable/) for other ways to run snakemake.
 
-## Pipeline details
-### Configuration
+Further pipeline details can be found in [pipeline details](./pipeline.md).
+
+## Configuration
 
 The master snakefile relies on a configuration file that specifies various aspects of what the pipeline will compute.  The config file used for the main analysis in the paper can be found in [`config/config-main.yaml`](config/config-main.yaml).  This includes choices on: the *Pf* dataset used, hyperparameters of the HbS model, the type and size of the grid cells used, a choice of covariates for HbS and *Pf* models, spatial criteria to select *Pf* data, the *Pf* loci of interest, and spatial domains of analysis. The file [`config/config-main.yaml`](config/config-full.yaml) includes a larger set of specifications required to replicate all results presented in the manuscript and supplementary material.
-
-### Pipeline structure
-
-Below we describe the major data and scripts for each snakemake workflow:
-- **grid.snakefile**:
-  - generates grids of spatial polygons using [`code/create_aggregation_polygons.R`](code/create_aggregation_polygons.R)
-- **rules/hbs/**:
-  - run HbS spatial model: [`code/HbS_model_fit2.R`](code/HbS_model_fit2.R)
-  - plot fitted values from HbS model: [`code/plot_HbS_fit.R`](code/plot_HbS_fit.R)
-  - aggregate HbS data within spatial polygon: [`code/aggregate_HbS_over_polygons.R`](code/aggregate_HbS_over_polygons.R)
-  - aggregate covariate (raster) data within spatial polygon: [`code/aggregate_raster_over_polygons.R`](code/aggregate_raster_over_polygons.R)
-  - compare model prediction of HbS model with Piel et al.: [`code/plot_HbS_vs_piel_grid.R`](code/plot_HbS_vs_piel_grid.R)
-  - summarise fittend values from HbS model: [`code/summarise_HbS_fits.R`](code/summarise_HbS_fits.R)
-- **rules/pf/**:
-  - aggregate *Pf* genotype counts over grid polygons: [`code/aggregate_pf_over_polygons_longform.R`](code/aggregate_pf_over_polygons_longform.R)
-  - aggregate *Pf* two-locus LD over grid polygons: [`code/aggregate_pf_ld_over_polygons_longform.R`](code/aggregate_pf_ld_over_polygons_longform.R)
-  - aggregate *Pf* three-locus LD over grid polygons: [`code/aggregate_pf_3wayld_over_polygons_longform.R`](code/aggregate_pf_3wayld_over_polygons_longform.R)
-- **rules/hspf**:
-  - compiles our template model builder (TMB): [TMB C++ file](code/tmb/bym2.cpp)] and [`code/tmb/compile.R`](code/tmb/compile.R).
-  - aggregate covariate (raster) data within spatial polygon: [`code/aggregate_raster_over_polygons.R`](code/aggregate_raster_over_polygons.R).
-  - Fits the main HbS-*Pf* spatial regression model: [`code/BYM-tmb-longform.R`](code/BYM-tmb-longform.R)
-  - plot fitted values from HbS-*Pf* regression model: [`code/plot_hspf_fit.R`](code/plot_hspf_fit.R)
-  - map fitted values from HbS-*Pf* regression model: [`code/plot_hspf_fit_grid.R`](code/plot_hspf_fit_grid.R)
-  - summarises fitted values from HbS-*Pf* regression model: [`code/summarise_hspf_fits.R`](code/summarise_hspf_fits.R)
-  - put results of the HbS-*Pf*f regression model into supplementary table format: [`code/summary_hspf2excel.R`](code/summary_hspf2excel.R)
-- **rules/figures**:
-  -  Creates manuscript Figure 1 components: [`code/figures/fig1.R`](code/figures/fig1.R)
-  -  Figure showing HbS-*Pf* association across for various regions of Africa: [`code/figures/fig2_new.R`](code/figures/fig2_new.R)
-  -  Figure showing *Pf* allele frequencies over time: [`code/figures/temporal_figure.R`](code/figures/temporal_figure.R)
-  -  Linkage desequilibrium figure: [`code/figures/ld_figure.R`](code/figures/ld_figure.R)
-  -  Forest plot showing HbS-*Pf* slope estimates: [`code/figures/forest_ggplot.R`](code/figures/forest_ggplot.R)
-  -  Summarises data for the manuscript: [`code/data_summary.R`](code/data_summary.R)
 
 ## Pipeline installation
 
@@ -69,7 +38,7 @@ The pipeline has several dependencies which must be installed before use.  Depen
 - The TMB package (tested using v1.9.17)
 - A standard set of packages for geographical modelling, including sf and stars.
 
-Once R is installed, the function `install.prerequisites()` from [`code/functions.R`](code/functions.R) will attempt to identify and install all the needed R library prerequisites. Please make sure that the installation of all R packages was successful before running the pipeline.
+Once R is installed, you should be able to install the `hspfspatial` package (in the top level folder) which will also ensure these prerequisites are in place.  Please make sure that the installation of all R packages was successful before running the pipeline.
 
 ### Data prerequisites
 
