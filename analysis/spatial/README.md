@@ -51,9 +51,18 @@ To replicate the analysis, you also need to create a `geodata/` folder (excluded
 
 A .zip file of the folder geodata (772 Mb zipped, 1.74 Gb unzipped) is available here:
 
-[https://1drv.ms/f/s!At2csG1tWRgenchXzqpT8OK024wQLw?e=f16DTd](https://1drv.ms/u/c/1e18596d6db09cdd/EZk0TmliAO9MpTi_G0IP7d8B9y67py8Ht_uKT7sHGERo8Q?e=kyH35G)
+[geodata.zip][https://bandgroup.org/resource/12/data/geodata.zip]
 
-Note that the code `geodata::elevation_global()` used in `functions.R`  will also download elevation data in the folder `geodata/`. The sources of the data are detailed in the paper.
+To install, you could use this:
+```sh
+cd geodata
+curl -O https://bandgroup.org/resource/12/data/geodata.zip
+unzip geodata.zip
+rm geodata.zip
+cd ..
+```
+
+(Note that the code `geodata::elevation_global()` used in the pipeline will also download elevation data in the folder `geodata/`.)
 
 Please contact the authors of the paper if you need help to access the data or install the prerequisite R packages.
 
