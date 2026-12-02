@@ -27,7 +27,7 @@ body {
 	top: 0px ;
 	width: 370px ;
 	text-align: center ;
-	font-family: 'Palatino', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+	font-family: 'Gill Sans', 'Palatino', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
 	padding: 0px ;
 	margin-bottom: 10px ;
 	z-index: 100 ;
@@ -111,8 +111,8 @@ section {
 .maps_container {
 	display: grid;
 	gap: 10px;
-	grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-	max-width: 1042px ;
+	grid-template-columns: 2fr, 1fr ;
+	max-width: 800px ;
 }
 
 .map_container {
@@ -121,6 +121,30 @@ section {
 	aspect-ratio: 5 / 4;
 	box-sizing: border-box ;
 	border-radius: 5px;
+}
+
+.map_container[genotype='++'] {
+	grid-column: 1 / 2 ;
+	grid-row: 1 / 3 ;
+}
+
+.map_container[genotype='r'] {
+	grid-column: 1 / 2 ;
+	grid-row: 3 / 4 ;
+}
+
+.map_container[genotype='-+'] {
+	grid-column: 2 / 3 ;
+	grid-row: 1 / 2 ;
+}
+
+.map_container[genotype='+-'] {
+	grid-column: 2 / 3 ;
+	grid-row: 2 / 3 ;
+}
+
+.simulation_legend::after {
+	content: "Hello1" ;
 }
 
 .map_container > canvas {
@@ -138,7 +162,6 @@ section {
 	fill: #bbbbbb ;
 }
 
-
 tr {
 	text-align: center ;
 }
@@ -146,13 +169,13 @@ tr {
 .control, .hud {
 }
 .controls h1, .control h2 {
-	font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+	font-family:'Gill Sans', 'Gill Sans MT', 'Palatino', Calibri, 'Trebuchet MS', sans-serif ;
 	padding: 0px ;
 	border-bottom: 1px solid black ;
 }
 .controls h1 {
 	display: block ;
-	font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+	font-family:'Gill Sans', 'Gill Sans MT', 'Palatino', Calibri, 'Trebuchet MS', sans-serif ;
 	border-bottom: 1px solid black ;
 }
 .control, .hud, .playback {
@@ -270,4 +293,20 @@ input[type=number]::-webkit-outer-spin-button {
 	margin-top: 10px ;
 	margin-right: 10px ;
 	border-radius: 5px ;
+}
+
+#simulation_legend {
+	font-family: 'Gill Sans', 'Gill Sans MT', 'Palatino', Calibri, 'Trebuchet MS', sans-serif ;
+	max-width: 250px ;
+}
+
+#simulation_legend h2 {
+	padding-top: 20px ;
+	margin: 0px ;
+	border-bottom: 1px solid #dddddd ;
+}
+
+#simulation_legend p {
+	text-align: justify ;
+	text-justify: newspaper ;
 }

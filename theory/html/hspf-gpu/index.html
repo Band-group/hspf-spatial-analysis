@@ -5,6 +5,7 @@
 	<meta charset="utf-8">
 	<title>WebGPU HsPf Simulation</title>
 	<link rel="stylesheet" href="src/style.css">
+	<link rel="icon" href="./favicon.png">
 </head>
 <body>
 	<div class = "sidebar">
@@ -17,7 +18,7 @@
 		<small>
 			doi: <a href="https://doi.org/https://doi.org/10.1038/s41564-026-02566-2">10.1038/s41564-026-02566-2</a>
 		</small>
-</p>
+		</p>
 
 		<p><small>To get started, press the play button below, and then explore by adjusting the fitness parameters or starting conditions.</small></p>
 	</header>
@@ -25,6 +26,18 @@
 	</nav>
 	</div>
 	<section>
+	<div id="simulation_legend">
+		<h2>Simulation details</h2>
+		<p><b>Top-right panel</b> (<code>++</code>): a map of the simulated frequency of parasites carrying <em>Pfsa+</em> alleles at both
+			simulated loci, at the generation shown in the iteration controls.  Inset is a comparison of the observed
+			and simulated frequencies.</p>
+
+		<p><b><code>+-</code> and <code>-+</code> panels</b>: similar to <code>++</code>, these show the simulated frequency of
+		parasites carrying <em>Pfsa+</em> at only one of the two loci.</p>
+
+		<p><b>Bottom panel</b> (<code>r</code>): the pairwise between-locus linkage disequilbrium in the
+		simulation, measured as the correlation (<code>r</code>) between the genotypes at the two loci, at each location in the map.</p>
+	</div>
 	</section>
 	<script type="module" src="src/main.ts">
 	</script>
