@@ -210,6 +210,12 @@ tr {
 #playpause[state="playing"]::after {
 	content: "⏸︎" ;
 }
+#snapshot {
+	background-color: #337799 ;
+}
+#snapshot[state="inactive"] {
+	opacity: 0.5 ;
+}
 #snapshot::after {
 	content: "📷" ;
 }
@@ -217,12 +223,13 @@ tr {
 	opacity: 0.5 ;
 }
 #snapshot[state="inactive"] {
-	background-color: grey ;
+	background-color: #337799 ;
 	border: 2px solid #dddddd ;
 
 }
 #snapshot[state="active"]:hover  {
 	transform: scale(1.1,1.1) ;
+	background-color: #77aadd ;
 }
 .control input {
 	width: 80px ;
