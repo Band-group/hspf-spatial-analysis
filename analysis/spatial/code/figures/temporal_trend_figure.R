@@ -6,9 +6,7 @@ library( viridis )
 library( argparse )
 library( ggtext )
 library( ggrepel)
-source( "code/functions.R" )
-source( "code/figures/fig1_impl.R" )
-
+library( hspfspatial )
 
 # for testing Andre##################################################################################
 # args <- list()

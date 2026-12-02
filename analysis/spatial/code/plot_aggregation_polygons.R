@@ -2,6 +2,7 @@ library( argparse )
 library( dplyr )
 library( sf )
 library( magrittr )
+library( hspfspatial )
 
 load.entry.from.Rdata <- function( filename, what ) {
   env = new.env()
@@ -58,9 +59,6 @@ print( args )
 #output path (without .rds)
 outputpath <- gsub("\\.rds$", "", args$output)
 
-#install packages
-source( 'code/functions.R' )
-
 echo( "++ Loading world from %s\n", args$world )
 world_sf = load.entry.from.Rdata( args$world, "world_sf" )
 extents = compute.HbS.prediction.extent( world_sf, args$piel,notpiel=notpiel )
@@ -73,7 +71,7 @@ HbSextentmap <- ggplot() +
 		ggtitle(paste0('Spatial coverage where we make HbS prediction\n Region with Piel HbS mean values >',
 		notpiel*100,'% and added countries where HBS data are spatially dense\n\n'))+
 		coord_sf(crs = flatcrs, expand = F) +
-		theme_void() + theme.panelgrid 
+		theme_void() + theme(legend.position = "none")
 
 if( !is.null( args$pdf )) {
 	ggsave( args$pdf )
@@ -92,7 +90,7 @@ if( !is.null( args$grid_pdf )) {
 			geom_sf(data = grid, fill='burlywood', col = 'grey45',size = 0.5)+
 			geom_sf(data = world_sf, fill = 'transparent', col = 'grey15', size = 0.5) +
 			coord_sf(crs = flatcrs, expand = F) +
-			theme_void() + theme.panelgrid 
+			theme_void() + theme(legend.position = "none")
 	ggsave(
 		output$grid_pdf
 		plot = gridmap,

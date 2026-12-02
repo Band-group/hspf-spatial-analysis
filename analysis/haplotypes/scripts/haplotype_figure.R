@@ -10,10 +10,10 @@ echo <- function( message, ... ) {
 
 arg_sets = list(
 	`Pfsa1` = list(
-		pf7 = "outputs/pf7/vcf/07_ancestral/Pf3D7_02_v3.bgen",
-		samples = "outputs/pf7/samples/filtered_samples.tsv",
-		genes = "genes/PlasmoDB-65_Pfalciparum3D7.gff.gz",
-		gaf = "genes/PlasmoDB-65_Pfalciparum3D7_GO.gaf.gz",
+		pf7         = "outputs/pf7/vcf/07_ancestral/Pf3D7_02_v3.bgen",
+		samples     = "outputs/pf7/samples/filtered_samples.tsv",
+		genes       = "genes/PlasmoDB-65_Pfalciparum3D7.gff.gz",
+		gaf         = "genes/PlasmoDB-65_Pfalciparum3D7_GO.gaf.gz",
 		trees = c(
 			`Pfsa1` = "outputs/pf7/relate/output/trees/popsize/pf7.relate.Pf3D7_02_v3.Ne=100000.mu=6.3162e-9.dpg=365.bp=631190.newick",
 			`Pfsa2` = "outputs/pf7/relate/output/trees/popsize/pf7.relate.Pf3D7_02_v3.Ne=100000.mu=6.3162e-9.dpg=365.bp=814288.newick",
@@ -24,8 +24,8 @@ arg_sets = list(
 		length_samples = c(
 			`Pfsa1` = "outputs/pf7/relate/output/trees/popsize/pf7.relate.Pf3D7_02_v3.Ne=100000.mu=6.3162e-9.dpg=365.bp=631190.samples.newick"
 		),
-		annotation = "outputs/pf7/vcf/04_merged/Pf3D7_02_v3.merged.annotation.tsv.gz",
-		margin = 20000,
+		annotation  = "outputs/pf7/vcf/04_merged/Pf3D7_02_v3.merged.annotation.tsv.gz",
+		margin  = 20000,
 		min_maf = 0.005,
 		focus_margin = 10000,
 		focus = "Pf3D7_02_v3:631190",

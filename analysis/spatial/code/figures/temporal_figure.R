@@ -6,17 +6,7 @@ library( viridis )
 library( argparse )
 library( ggtext )
 library( ggrepel)
-source( "code/functions.R" )
-source( "code/figures/fig1_impl.R" )
-
-
-# for testing Andre##################################################################################
-# args <- list()
-# args$loci <- c('Pfsa1')
-# args$output <- "output/pf=pf8-version/figures/temporal/Pfsa1-temporal-area=africa.pdf"
-# args$pf_aggregated <- 'output/pf=pf8-version/pf/aggregated/grid-type=hexagon-size=1-area=africa-by=year-source.tsv'
-# args$countries <- readr::read_tsv(args$pf_aggregated)
-# args$countries <- unique(args$countries$majority_country)
+library( hspfspatial )
 
 # #####################################################################################################
 parse_arguments <- function() {
@@ -402,7 +392,9 @@ if( length( unique( dataplot$locus )) == 1 ) {
 	)
 }
 
-print(p)
+# print(p)
+
+readr::write_tsv( dataplot, file = stringr::str_replace( args$output, ".pdf", ".source_data.tsv.gz" ))
 ggsave( p, file = args$output, width = geom$width, height = geom$height, create.dir = TRUE )
 
 print( range( dataplot$N, na.rm = T ))

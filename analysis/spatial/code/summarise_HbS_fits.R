@@ -1,4 +1,5 @@
 library( argparse )
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -38,8 +39,6 @@ parse_arguments <- function() {
 
 args = parse_arguments()
 
-source('code/functions.R')
-
 library( sf ); sf::sf_use_s2(FALSE) 
 library( dplyr )
 library( cowplot )
@@ -64,5 +63,5 @@ result = tibble::tibble(
 )
 
 echo( "++ Writing summary to %s...\n", args$output )
-readr::write_tsv( result, args$output )
+readr::write_tsv( result, args$output, append = TRUE)
 

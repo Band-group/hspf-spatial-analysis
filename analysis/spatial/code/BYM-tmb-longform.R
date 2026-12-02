@@ -21,6 +21,7 @@ suppressPackageStartupMessages({
 	library(igraph)
 	library(Matrix)
 	library(units)
+	library(hspfspatial)
 })
 
 {
@@ -157,9 +158,6 @@ parse_arguments <- function() {
 	args = parse_arguments()
 }
 
-# Implementation moved here, for easier editing.
-source( "code/BYM-tmp-impl.R")
-
 if( 0 ) {#is.null( args )) {
 	args = list()
 	args$threads = 1
@@ -244,8 +242,7 @@ if( 0 ) {#is.null( args )) {
 	# country-split grid versions for this.  (But I quite like the overlaps.)
 	if( !is.null( args$areas )) {
 		echo( "++ Loading world from %s...\n", args$world )
-		source( "code/functions.R" )
-		world_sf = load.entry.from.Rdata( args$world, "world_sf" )
+		world_sf = hspfspatial::load.entry.from.Rdata( args$world, "world_sf" )
 
 		echo( "++ focussing on these areas: %s.\n", paste( args$areas, collapse = ", " ))
 		focus_area = world_sf %>% filter( SOVEREIGNT %in% args$areas )
@@ -322,7 +319,7 @@ if( !is.null( args$covariates )) {
 echo('hi five')
 
 
-result = fitbym_to_posterior_samples(
+result = hspfspatial::fit_hspf_bym_to_posterior_samples(
 	pf %>% filter( in_range == 1 ),
 	hbs, 
 	covariates,
@@ -427,8 +424,7 @@ get_y_axis_config <- function(data_y, curve_lower, curve_upper,
 	region_title <- area_mapping$Region[ area_mapping$area == area_code ]
 	if( length( region_title ) == 0 ) region_title <- area_code
 
-	source( "code/functions.R" )
-	colours = country.colours()
+	colours = hspfspatial::country.colours()
 
 	xhbs = result$data$posterior_sample_1
 	data_x = xhbs^2 + 2*xhbs*(1-xhbs)
@@ -465,7 +461,7 @@ get_y_axis_config <- function(data_y, curve_lower, curve_upper,
 
 	for( i in 1:length(xs)) {
 		x = xs[i]
-		yvalues = gl(
+		yvalues = hspfspatial::gl(
 			result$sampled.parameters[['intercept']] + result$sampled.parameters[['beta']]*x,
 			exp(result$sampled.parameters[['log_nu']])
 		)

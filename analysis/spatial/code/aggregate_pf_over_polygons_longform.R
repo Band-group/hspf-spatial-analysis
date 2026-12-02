@@ -1,5 +1,6 @@
 library( argparse )
 library( dplyr )
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -62,10 +63,6 @@ if( !exists( 'args' )) {
 	)
 }
 print( args )
-
-#install packages
-source( 'code/functions.R' )
-#install.prerequisites()
 
 polygons = readRDS( args$polygons )
 

@@ -3,6 +3,7 @@
 #setwd("/Users/andre/Library/CloudStorage/OneDrive-Personal/MOCHIALL/MOCHI/PROJECT/MED/MED2_HBSPF/hspf-spatial-analysis/analysis/spatial")
 library(argparse)
 library(terra)
+library( hspfspatial )
 
 # Simple echo function to print messages
 echo <- function(message, ...) {
@@ -44,17 +45,14 @@ surveykm <- 200
 args = NULL
 #args <- parse_arguments()
 if( is.null( args )) {
-args$grid = paste0("output/grids/grid-type=hexagon-size=",cellsize,"-area=global.rds")
-args$pf = "input/hbs-pf-v8.sqlite"
-args$HbS_aggregated = "output/HbS/fixed-r0=25.0-sigma0=0.6-fc=none/aggregated/[grid]"
-args$hspf_fit = paste0("output/hspf/fixed-r0=25.0-sigma0=0.6-fc=none/grid-type=hexagon-size=",cellsize,"/Pfsa1-model=bym2+fc=none-",surveykm,"km-area=global-min_N=",min_N,".rds")
-args$pf_prevalence_map = "geodata/2024_GBD2023_Global_PfPR_2000.tif"
-args$HbS_survey = "input/HbS_survey.csv"
-args$extended = "input/HbSgooglesheet.csv"
+  args$grid = paste0("output/grids/grid-type=hexagon-size=",cellsize,"-area=global.rds")
+  args$pf = "input/hbs-pf-v8.sqlite"
+  args$HbS_aggregated = "output/HbS/fixed-r0=25.0-sigma0=0.6-fc=none/aggregated/[grid]"
+  args$hspf_fit = paste0("output/hspf/fixed-r0=25.0-sigma0=0.6-fc=none/grid-type=hexagon-size=",cellsize,"/Pfsa1-model=bym2+fc=none-",surveykm,"km-area=global-min_N=",min_N,".rds")
+  args$pf_prevalence_map = "geodata/2024_GBD2023_Global_PfPR_2000.tif"
+  args$HbS_survey = "input/HbS_survey.csv"
+  args$extended = "input/HbSgooglesheet.csv"
 }
-
-source('code/functions.R')
-source('code/figures/fig1_impl.R')
 
 #get world map to link continent to datasets
 worldsimple <- geodata::world(resolution=5, level=0, version="latest",path = 'output/summary')
@@ -256,7 +254,7 @@ pfallele.by.group <- function(df, column_name, group_var) {
 data.summary <- list()
 ################################################################################
   
-pf = load_pfsf( args$pf)
+pf = hspfspatial::load_pfsf_wide( args$pf)
 
 # Replace long country names with shorter versions
 replacements <- c(

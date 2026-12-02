@@ -1,5 +1,6 @@
 library( argparse )
 library( dplyr )
+library( hspfspatial )
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -43,10 +44,6 @@ print( args )
 # args$raster <- "geodata/2013_Sickle_Haemoglobin_HbS_Allele_Freq_Global_5k_Decompressed.tif"
 # args$grid <- "output/grids/grid-type=hexagon-size=2-area=global.rds"
 # args$output <- "output/piel/piel_et_al-grid-type=hexagon-size=2-area=global.tsv.gz"
-
-#install packages
-source( 'code/functions.R' )
-#install.prerequisites()
 
 polygons = readRDS( args$grid )
 

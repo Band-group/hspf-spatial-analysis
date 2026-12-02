@@ -28,6 +28,45 @@ parse_arguments <- function() {
   parser$parse_args()
 }
 
+make_summary <- function( raw, region_order, region_labels_df ) {
+  area_meta <- raw %>%
+    distinct(locus, area, Region, N, `Pfsa+`)
+
+  region_meta <- area_meta %>%
+    group_by(locus, Region) %>%
+    summarise(
+      N = sum(N, na.rm = TRUE),
+      Pfsa_plus = sum(`Pfsa+`, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  region_draws <- raw %>%
+    filter(Region %in% region_order) %>%
+    mutate(Region = factor(Region, levels = region_order))
+
+  res_sum <- region_draws %>%
+    group_by(locus, Region) %>%
+    summarise(
+      estimate       = median(slope, na.rm = TRUE),
+      lower          = quantile(slope, 0.025, na.rm = TRUE),
+      upper          = quantile(slope, 0.975, na.rm = TRUE),
+      .groups        = "drop"
+    ) %>%
+    left_join(region_meta, by = c("locus", "Region")) %>%
+    left_join(region_labels_df, by = "Region") %>%
+    mutate(
+      estimate_pct   = 100 * estimate,
+      lower_pct      = 100 * lower,
+      upper_pct      = 100 * upper,
+      N_lab          = scales::comma(N),
+      df_lab         = sprintf("%.2f (%.2f-%.2f)", estimate, lower, upper),
+      freq           = Pfsa_plus / N,
+      freq_lab       = scales::percent(freq, accuracy = 0.1)
+    )
+
+  res_sum
+}
+
 make_panel <- function(df, locus_name,panel_id,
                        colorCI = "black",
                        sizept=2,heightCI=0.16,
@@ -164,9 +203,6 @@ p <- p +
   p
 }
 
-source("code/figures/fig1_impl.R")
-source("code/figures/fig2_impl.R")
-
 args <- parse_arguments()
 print(args)
 
@@ -182,7 +218,7 @@ area_mapping = (
 raw <- (
   load.forestplot.data( area_mapping$area, template = args$input_template )
   %>% mutate(
-    slope = calc_slope( intercept, beta, log_nu )
+    slope = hspfspatial::calc_hspf_slope( intercept, beta, log_nu )
   )
   %>% left_join(area_mapping, by = "area")
 )

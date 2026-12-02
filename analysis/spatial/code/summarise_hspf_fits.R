@@ -3,9 +3,8 @@ suppressMessages( library( argparse ))
 suppressMessages( library( stringr ))
 suppressMessages( library( readr ))
 suppressMessages( library( tibble ))
-suppressMessages( library( tools))
-
-source( "code/figures/fig1_impl.R" )
+suppressMessages( library( tools ))
+suppressMessages( library( hspfspatial ))
 
 echo <- function( message, ... ) {
 	cat( sprintf( message, ... ))
@@ -123,22 +122,22 @@ summary = bind_cols(
 	delta_summary,
 	fit$sampled.parameters
 	%>% summarise(
-		pf_at_0.05 = mean( gl( 0.05, pick( intercept, beta, log_nu)), na.rm = T ),
-		pf_at_0.1 = mean( gl( 0.1, pick( intercept, beta, log_nu)), na.rm = T ),
-		pf_at_0.1.q2.5 = quantile( gl( 0.1, pick( intercept, beta, log_nu)), 0.025 ),
+		pf_at_0.05      = mean( gl( 0.05, pick( intercept, beta, log_nu)), na.rm = T ),
+		pf_at_0.1       = mean( gl( 0.1, pick( intercept, beta, log_nu)), na.rm = T ),
+		pf_at_0.1.q2.5  = quantile( gl( 0.1, pick( intercept, beta, log_nu)), 0.025 ),
 		pf_at_0.1.q97.5 = quantile( gl( 0.1, pick( intercept, beta, log_nu)), 0.975 ),
-		pf_at_0.15 = mean( gl( 0.15, pick( intercept, beta, log_nu)), na.rm = T ),
-		pf_at_0.2 = mean( gl( 0.2, pick( intercept, beta, log_nu)), na.rm = T ),
-		pf_at_0.2.q2.5 = quantile( gl( 0.2, pick( intercept, beta, log_nu)), 0.025 ),
+		pf_at_0.15      = mean( gl( 0.15, pick( intercept, beta, log_nu)), na.rm = T ),
+		pf_at_0.2       = mean( gl( 0.2, pick( intercept, beta, log_nu)), na.rm = T ),
+		pf_at_0.2.q2.5  = quantile( gl( 0.2, pick( intercept, beta, log_nu)), 0.025 ),
 		pf_at_0.2.q97.5 = quantile( gl( 0.2, pick( intercept, beta, log_nu)), 0.975 ),
-		pf_at_0.25 = mean( gl( 0.25, pick( intercept, beta, log_nu)), na.rm = T ),
-		pf_at_0.3 = mean( gl( 0.3, pick( intercept, beta, log_nu)), na.rm = T ),
-		beta.mean = mean( beta, na.rm = TRUE ),
-		beta.q2.5 = quantile( beta, 0.025 ),
-		beta.q25 = quantile( beta, 0.25 ),
-		beta.q50 = quantile( beta, 0.5 ),
-		beta.q75 = quantile( beta, 0.75 ),
-		beta.q97.5 = quantile( beta, 0.975 )
+		pf_at_0.25      = mean( gl( 0.25, pick( intercept, beta, log_nu)), na.rm = T ),
+		pf_at_0.3       = mean( gl( 0.3, pick( intercept, beta, log_nu)), na.rm = T ),
+		beta.mean       = mean( beta, na.rm = TRUE ),
+		beta.q2.5       = quantile( beta, 0.025 ),
+		beta.q25        = quantile( beta, 0.25 ),
+		beta.q50        = quantile( beta, 0.5 ),
+		beta.q75        = quantile( beta, 0.75 ),
+		beta.q97.5      = quantile( beta, 0.975 )
 	)
 )
 
@@ -146,11 +145,13 @@ echo( "++ Forming result...\n" )
 print( paste( fit$areas, collapse = "," ) )
 result = bind_cols(
 	tibble(
+		detail = stringr::str_replace( basename( args$fit ), "_modelfit.rds", "" ),
+		hbs_model_type = stringr::str_extract( args$fit, "fixed|variable" ),
 		celltype = fit$celltype,
 		#cellsize = fit$cellsize, #FIXME
-		cellsize = args$cellsize,
-		HbSr0 = fit$r0,
-		HbSsigma0 = fit$sigma0,
+		cellsize  = args$cellsize,
+		HbSr0     = stringr::str_extract( args$fit, "r0=([^-]*)", group = 1 ),
+		HbSsigma0 = stringr::str_extract( args$fit, "sigma0=([^-]*)", group = 1 ),
 		allele = fit$allele,
 		area = args$area,
 		countries = paste( fit$areas, collapse = "," ),
