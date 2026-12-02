@@ -86,7 +86,8 @@ fn fragmentMain(
     
     // Fix off-map colours to background...
     let land_water_transition_color = vec4<f32>( 0, 33.0/256, 71.0/256, 0.5 );
-    let nodata_color = vec4<f32>( 1.0, 1.0, 1.0, 0.5 );
+    //let nodata_color = vec4<f32>( 1.0, 1.0, 1.0, 0.5 );
+    let nodata_color = vec4<f32>( 0.2, 0.2, 0.2, 1.0 );
 
     // Mix from result to a transition color (e.g. for ocean)
     result = mix(

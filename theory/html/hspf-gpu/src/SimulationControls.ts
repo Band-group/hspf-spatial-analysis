@@ -29,7 +29,7 @@ export default class SimulationControls {
 	</div>
 	<div class="control spread">
 	</div>
-	<div class="control features">
+	<div class="control features experimental">
 	</div>
 </div>` ;
 
@@ -145,12 +145,12 @@ export default class SimulationControls {
 			this.resetControl.innerHTML = (
 				'<fieldset id="reset_map">'
 				+ '<legend>Reset starting conditions:</legend>'
-				+ '<button id="flat_10pc_pp">10% ++</button>'
-				+ '<button id="flat_20pc_pp">20% ++</button>'
-				+ '<button id="flat_1pc_ind">1%, unlinked</button>'
-				+ '<button id="flat_10pc_ind">10%, unlinked</button>'
-				+ '<button id="flat_20pc_ind">20%, unlinked</button>'
-				+ '<button id="flat_50pc_ind">50%, unlinked</button>'
+				+ '<button class="reset_button" id="flat_10pc_pp">10% ++</button>'
+				+ '<button class="reset_button" id="flat_20pc_pp">20% ++</button>'
+				+ '<button class="reset_button" id="flat_1pc_ind">1% unlinked</button>'
+				+ '<button class="reset_button" id="flat_10pc_ind">10% unlinked</button>'
+				+ '<button class="reset_button" id="flat_20pc_ind">20% unlinked</button>'
+				+ '<button class="reset_button" id="flat_50pc_ind">50% unlinked</button>'
 				+ '<p><small>Pressing these buttons resets the map to the given initial condition.</small></p>'
 				+ '</fieldset>'
 			) ;
@@ -583,12 +583,12 @@ export default class SimulationControls {
 			// @ts-expect-error
 			.attr( 'd', lline )
 			.attr( 'fill', 'none' )
-			.attr( 'stroke', 'black' ) ;
+			.attr( 'stroke', '#dddddd' ) ;
 		svg.selectAll( 'path.r' )
 			// @ts-expect-error
 			.attr( 'd', rline )
 			.attr( 'fill', 'none' )
-			.attr( 'stroke', 'black' ) ;
+			.attr( 'stroke', '#dddddd' ) ;
 		let axes = scales.x.map(
 			scale => (
 				d3.axisBottom( scale )

@@ -261,7 +261,8 @@ export class Simulation {
 								(genotype == 'r') ? new D3ColourScheme( 20, d3.interpolatePuOr ) : new Viridis( 20 ),
 								(genotype == 'r' ? 0.0 : 0.0),
 								(genotype == 'r' ? 1.0 : 1.0),
-								function(v) { return nf.format(v * 100) + '%' ; }
+								function(v) { return nf.format(v * 100) + '%' ; },
+								( genotype == '-+' || genotype == 'r' )
 							),
 							this.device,
 							{
@@ -308,12 +309,12 @@ export class Simulation {
 								a.N,
 								a.limit,
 								{
-									width: 240,
-									height: 180,
+									width: 220,
+									height: 160,
 									// bottom: 0,
 									margins: {
 										'bottom': 50,
-										'left': 40,
+										'left': 60,
 										'top': 10,
 										'right': 20
 									}

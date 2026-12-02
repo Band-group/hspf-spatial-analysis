@@ -81,25 +81,15 @@ export default class ComparisonDisplay {
 			.append( 'g' )
 			.attr( 'transform', 'translate(0 ' + (this.geom.height - this.geom.margins.bottom + 5) + ')' )
 			.call( d3.axisBottom(this.scales.x).ticks(5) )
-			.attr( 'font-size', '10pt' )
+			.attr( 'font-size', '8pt' )
 		;
 
 		svg
 			.append( 'g' )
 			.attr( 'transform', 'translate(' + (this.geom.margins.left - 5) + ' 0 )' )
 			.call( d3.axisLeft(this.scales.y).ticks(5) )
-			.attr( 'font-size', '10pt' ) ;
+			.attr( 'font-size', '8pt' )
 		;
-
-		// title is redundant now they are inside map containers
-		// svg
-		// 	.append( 'g' )
-		// 	.attr( 'transform', 'translate(' + (this.geom.margins.left + 5) + ' ' + (this.geom.margins.top + 10) + ')' )
-		// 	.append( 'text' )
-		// 	.text( this.names.title )
-		// 	.attr( 'font-size', '12pt' )
-		// 	.attr( 'font-weight', 'bold' )
-		// ;
 
 		svg
 			.append( 'g' )
@@ -107,8 +97,18 @@ export default class ComparisonDisplay {
 			.append( 'text' )
 			.text( "Observed" )
 			.attr( 'text-anchor', 'middle' )
-			.attr( 'font-size', '12pt' )
-			.attr( 'font-weight', 'bold' )
+			.attr( 'font-size', '10pt' )
+			.attr( 'fill', '#bbbbbb' )
+		;
+
+		svg
+			.append( 'g' )
+			.attr( 'transform', 'translate(' + (this.geom.margins.left-45) + ' ' + (this.geom.margins.top + (this.geom.height - this.geom.margins.bottom - this.geom.margins.top)/2) + ') rotate(-90)' )
+			.append( 'text' )
+			.text( "Simulated" )
+			.attr( 'text-anchor', 'middle' )
+			.attr( 'font-size', '10pt' )
+			.attr( 'fill', '#bbbbbb' )
 		;
 
 		svg.selectAll( 'line.vertical' )
@@ -120,7 +120,7 @@ export default class ComparisonDisplay {
 			.attr( 'x2', d => this.scales.x(d) )
 			.attr( 'y1', this.scales.y(0) - 5 )
 			.attr( 'y2', this.scales.y(limit) + 5 )
-			.attr( 'stroke', 'rgba(0,0,0,0.2)' )
+			.attr( 'stroke', 'rgba(220,220,220,0.2)' )
 		;
 
 		svg.selectAll( 'line.horizontal' )
@@ -132,7 +132,7 @@ export default class ComparisonDisplay {
 			.attr( 'x2', this.scales.x(limit) + 5 )
 			.attr( 'y1', d => this.scales.y(d) )
 			.attr( 'y2', d => this.scales.y(d) )
-			.attr( 'stroke', 'rgba(0,0,0,0.2)' )
+			.attr( 'stroke', 'rgba(220,220,220,0.2)' )
 		;
 
 		svg.selectAll( 'line.diagonal' )
@@ -144,8 +144,8 @@ export default class ComparisonDisplay {
 			.attr( 'y1', this.scales.y(0) )
 			.attr( 'x2', this.scales.x(limit) )
 			.attr( 'y2', this.scales.y(limit) )
-			.attr( 'stroke-width', '10' )
-			.attr( 'stroke', 'rgba(0,0,0,0.1)' )
+			.attr( 'stroke-width', '2' )
+			.attr( 'stroke', 'rgba(220,220,220,0.2)' )
 		;
 	}
 
@@ -196,24 +196,8 @@ export default class ComparisonDisplay {
 		svg.selectAll<SVGCircleElement, PlotPt>( 'circle' )
 			.attr( 'cx', (pt) => this.scales.x(pt.observed) )
 			.attr( 'cy', (pt) => this.scales.y(pt.modelled) )
-			.attr( 'r', (pt) => Math.sqrt( pt.N ) / 2 )
-			.attr( "stroke", 'black' )
+			.attr( 'r', (pt) => Math.sqrt( pt.N ) / 5 )
+			.attr( "stroke", 'rgba(220,220,220,0.2)' )
 			.attr( "fill", (pt) => this.scales.fill(pt.country)) ;
-
-			/*
-		svg.selectAll( 'text.label' )
-			.data( data )
-			.enter()
-			.append( 'text' )
-			.attr( 'class', 'label' ) ;
-
-		svg.selectAll( 'text.label' )
-			.attr( 'x', (pt:PlotPt) => this.scales.x(pt.observed) + 5 )
-			.attr( 'y', (pt:PlotPt) => this.scales.y(pt.modelled) )
-			.text( (pt:PlotPt) => pt.country.replace( "Democratic Republic of the Congo", "DRC" ) )
-			.attr( 'alignment-baseline', 'middle' )
-			.attr( 'font-size', '4pt' )
-		;
-		*/
 	}
 } ;

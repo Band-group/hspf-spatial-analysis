@@ -2,15 +2,17 @@ import GridData from "./GridData.js"
 import * as d3 from 'd3';
 
 export default class PaletteScale {
-	m_data: GridData ;
+	m_data:   GridData ;
 	m_breaks: Float32Array ;
-	labels: Array<string> ;
+	labels:   Array<string> ;
+	display:  boolean ;
 
 	constructor(
 		data: GridData,
 		min: number,
 		max: number,
-		valueFormat: (value: number) => string
+		valueFormat: (value: number) => string,
+		display: boolean = false
 	) {
 		this.m_data = data ;
 		let L = this.m_data.height ;
@@ -18,6 +20,7 @@ export default class PaletteScale {
 		this.m_breaks[ 0 ] = min - 0.00001 ;
 		this.m_breaks[ L ] = max ;
 		this.labels = [] ;
+		this.display = display ;
 		for( let i = 1; i < L+1; ++i ) {
 			this.m_breaks[i] = min + i*(max-min)/L ;
 			this.labels[i-1] = "≤" + valueFormat( this.m_breaks[i] )
@@ -53,6 +56,9 @@ export default class PaletteScale {
 			}
 		}
 	) {
+		if( !this.display ) {
+			return ;
+		}
 		svg = d3.select(svg) ;
 		geom.size.height = geom.margin.top + geom.margin.bottom + this.labels.length * 16 ;
 		svg.attr( 'height', geom.size.height ) ;
@@ -86,13 +92,15 @@ export default class PaletteScale {
 			.attr( 'height', squaresize )
 			.attr( 'fill', ( d: Datum ) => ( 'rgba(' + 256*this.m_data.at([d.i,0]) + ' ' + 256*this.m_data.at([d.i,1]) + ' ' + 256*this.m_data.at([d.i,2]) + ' / ' + this.m_data.at([d.i,3]) + ')' ))
 			.attr( 'stroke', 'black' )
+			.attr( "stroke", 'rgba(220,220,220,0.2)' )
 		;			
 		g.append( 'text' )
 			.attr( 'transform', 'translate(' + (geom.margin.left + squaresize+5) + ' 0)' )
-			.attr( 'font-size', '10pt' )
+			.attr( 'font-size', '8pt' )
 			.append( 'tspan')
 			.attr( 'alignment-baseline', 'middle' )
 			.text( (d:Datum) => d.label )
+			.attr( "fill", '#bbbbbb' )
 		;
 	}
 } ;

@@ -31,7 +31,6 @@ export default class TiffDisplay {
 		this.sampleCount = 4;
 		this.hasFloatFiltering = device.features.has( "float32-filterable" ) ;
 		this.canvasFormat = navigator.gpu.getPreferredCanvasFormat() ;
-		console.log( "TiffDisplay.palette", this.palette ) ;
 		this.vertices = new Float32Array([
 			//   X,    Y,
 			-1, -1, // Triangle 1 (Blue)
