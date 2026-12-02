@@ -462,7 +462,7 @@ get_y_axis_config <- function(data_y, curve_lower, curve_upper,
 
 	for( i in 1:length(xs)) {
 		x = xs[i]
-		yvalues = hspfspatial::gl(
+		yvalues = gl(
 			result$sampled.parameters[['intercept']] + result$sampled.parameters[['beta']]*x,
 			exp(result$sampled.parameters[['log_nu']])
 		)
