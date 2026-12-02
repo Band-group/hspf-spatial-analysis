@@ -14,6 +14,7 @@ fit_hspf_bym_to_posterior_samples <- function(
 	n_name = "N",
 	hbs_columns = "posterior_mean",
 	model = "bym2", # or "iid" or "norandom" or "besag"
+	tmb_model, # path to tmb file
 	transform = "identity",
 	link = "generalised-logit",
 	prior = list(
@@ -73,9 +74,11 @@ fit_hspf_bym_to_posterior_samples <- function(
 
 		#scale Q matrix
 		Q = -inla.graph2matrix(g)
-		echo( "++ Scaling Q matrix of size %d...\n", nrow(Q) )
+		echo( "++ Scaling Q matrix of size %d x %d...\n", nrow(Q), ncol(Q) )
+		print( str(Q) )
 		diag(Q) = 0
-		diag(Q) = -rowSums(Q)
+		echo( "++ Scaling Q matrix of size %d x %d...\n", nrow(Q), ncol(Q) )
+		diag(Q) = -Matrix::rowSums(Q)
 		n = dim(Q)[1]
 		Q.scaled <- inla.scale.model( Q, constr = list(A = matrix(1, 1, n), e=0 ) )
 
@@ -143,12 +146,12 @@ fit_hspf_bym_to_posterior_samples <- function(
 	summary = tibble()
 
 	# Load needed TMB model
-	echo( "++ Loading TMB model %s...\n", args$tmb_model )
+	echo( "++ Loading TMB model %s...\n", tmb_model )
 	# Compilation is now handled in another snakemake rule.
 	# Uncomment this if you need to compile here.
 	# dyn.unload(dynlib( modelfile ))
 	# compile( sprintf( "%s.cpp", modelfile ) )
-	dyn.load( args$tmb_model )
+	dyn.load( tmb_model )
 
 	if( is.null( covariates )) {
 		covariates = matrix(
