@@ -327,6 +327,7 @@ result = hspfspatial::fit_hspf_bym_to_posterior_samples(
 	n_name = "N",
 	hbs_columns = grep( "posterior_sample", colnames(hbs), value = T ),
 	model = args$model,
+	tmb_model = args$tmb_model,
 	transform = "identity",
 #	transform = "logit",
 	link = "generalised-logit",
@@ -461,7 +462,7 @@ get_y_axis_config <- function(data_y, curve_lower, curve_upper,
 
 	for( i in 1:length(xs)) {
 		x = xs[i]
-		yvalues = hspfspatial::gl(
+		yvalues = gl(
 			result$sampled.parameters[['intercept']] + result$sampled.parameters[['beta']]*x,
 			exp(result$sampled.parameters[['log_nu']])
 		)
