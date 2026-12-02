@@ -69,20 +69,20 @@ Once R is installed, you should be able to install the `hspfspatial` package (in
 
 ### Data prerequisites
 
-The pipeline relies on some geographical data which it will try to download as an initial step.
+The pipeline relies on some geographical data which it will try to download as an initial step.  The data will be installed into the `geodata` folder.
 
-In case you need to troubleshoot this, the data is placed into a `geodata/` folder with the prerequisite large geographical data files in.  The needed prerequisite files are:
+In case you need to troubleshoot this, the needed prerequisite files are:
 
 - HbS map by Piel et al.: `2013_Sickle_Haemoglobin_HbS_Allele_Freq_Global_5k_Decompressed.tif` 
 - spatial polygons (countries): `naturalearthdata.Rdata` 
 - country borders (simplified): `ne_110m_admin_0_countries` ,`adm1`, and `adm2` folders containing shape files
 - malaria prevalence (covariate) raster data: `2024_GBD2023_Global_PfPR_2000.tif`
 
-A .zip file of the folder geodata (193 Mb zipped, 2Gb unzipped) is available here:
+A .zip file containing these files (193 Mb zipped, 2Gb unzipped) is available here:
 
 [https://bandgroup.org/resource/12/geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
 
-To install manually, you could use this:
+To install these manually, you could use this:
 ```sh
 cd geodata
 curl -O https://bandgroup.org/resource/12/data/geodata.zip
@@ -91,9 +91,9 @@ rm geodata.zip
 cd ..
 ```
 
-This should be done automatically at the start of the pipeline.
+(But the pipeline should download/install these automatically.)
 
-(Note that the code `geodata::elevation_global()` used in the pipeline will also download elevation data in the folder `geodata/`.)
+Note that the code `geodata::elevation_global()` used in the pipeline will also download elevation data in the folder `geodata/`.
 
 ### Further support
 
