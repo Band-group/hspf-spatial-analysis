@@ -9,7 +9,7 @@
 #'
 #' @export
 #'
-makeinlaformula <- function (covariate = NULL) 
+makeinlaformula <- function (covariate = NULL, iid = FALSE) 
 {
     if (!is.null(covariate)) {
         myformula0 <- paste("Y ~ -1 + z.intercept + f(z.field, model = spde)")
@@ -24,6 +24,9 @@ makeinlaformula <- function (covariate = NULL)
     }
     else {
         myformula <- paste("Y ~ -1 + z.intercept + f(z.field, model = spde)")
+    }
+    if( iid ) {
+        myformula = sprintf( '%s + f(iid, model="iid")', myformula )
     }
     return(formula(myformula))
 }
