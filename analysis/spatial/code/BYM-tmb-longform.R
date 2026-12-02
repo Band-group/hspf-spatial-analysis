@@ -327,6 +327,7 @@ result = hspfspatial::fit_hspf_bym_to_posterior_samples(
 	n_name = "N",
 	hbs_columns = grep( "posterior_sample", colnames(hbs), value = T ),
 	model = args$model,
+	tmb_model = args$tmb_model,
 	transform = "identity",
 #	transform = "logit",
 	link = "generalised-logit",
