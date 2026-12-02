@@ -252,18 +252,12 @@ export class Simulation {
 				const container = document.createElement( 'div' ) ;
 				container.classList.add( 'maps_container' );
 				container.classList.add( 'pf_map' );
-				let size_scale = {
-					'++': 1,
-					'r': 1,
-					'-+': 0.5,
-					'+-': 0.5,
-					'--': 0.5
-				} ;
-				[ /*'00'*/,'++', 'r', '-+', '+-' ].forEach(
+				[ '++', 'r', '-+', '+-' ].forEach(
 					( genotype ) => {
 						this.displays[ 'pf' + genotype ] = new MapDisplay(
 							container,
-							{ 'width': this.geom.width * size_scale[genotype], 'height': this.geom.height * size_scale[genotype] },
+//							{ 'width': this.geom.width * (['++', 'r'].includes(genotype) ? 1.0 : 0.5), 'height': this.geom.height * (['++', 'r'].includes(genotype) ? 1.0 : 0.5) },
+							{ 'width': this.geom.width * (['++', 'r'].includes(<string>genotype) ? 1.0 : 0.5), 'height': this.geom.height * (['++', 'r'].includes(<string>genotype) ? 1.0 : 0.5) },
 							new PaletteScale(
 								(genotype == 'r') ? new D3ColourScheme( 20, d3.interpolatePuOr ) : new Viridis( 20 ),
 								(genotype == 'r' ? 0.0 : 0.0),
@@ -283,8 +277,11 @@ export class Simulation {
 				)
 				{
 					let legend  = document.querySelector( '#simulation_legend' ) ;
-					legend.remove() ;
-					container.appendChild( legend ) ;
+					if( legend ) {
+						legend.remove() ;
+						container.appendChild( legend ) ;
+						legend.removeAttribute( "hidden" ) ;
+					}
 				}
 				section.appendChild( container ) ;
 				this.comparisons = [] ;
