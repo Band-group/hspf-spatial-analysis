@@ -11,12 +11,47 @@ There are also additional scripts which were used to prepare the HbS and Pf geno
 
 ## Running the pipeline
 
-To run the pipeline, first follow the [installation instructions below](#pipeline-installation); then a command like
+To run the pipeline, makes sure you have cloned this repository:
+```sh
+git clone https://github.com/Band-group/hspf-spatial-analysis.git
+```
+
+Then `cd` to the spatial analysis directory:
+```sh
+cd hspf-spatial-analysis/analysis/spatial
+```
+Install the R package
+```sh
+R CMD INSTALL hspfspatial
+```
+
+and run the snakemake pipeline as follows:
+
 ```sh
 ./run_pipeline.sh -n
 ```
 
-This will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run.
+Note this command will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run, something like this (abbreviated):
+```
+Job stats:
+job                                               count
+----------------------------------------------  -------
+compile_TMB_code                                      1
+download_and_unpack_geodata                           1
+create_grid                                           5
+fit_hbs_map                                           1
+aggregate_HbS                                         9
+aggregate_pf                                          5
+aggregate_piel                                        1
+fit_hspf_in_areas                                    56
+create_figure1                                        1
+create_figure2                                        1
+plot_hspf                                            36
+summarise_hspf                                       48
+combine_hspf_summaries                                1
+all                                                   1
+total                                               215
+```
 
 To actually run the pipeline, specify a number of cores, e.g.:
 ```sh
@@ -54,20 +89,20 @@ Once R is installed, you should be able to install the `hspfspatial` package (in
 
 ### Data prerequisites
 
-The pipeline relies on some geographical data which it will try to download as an initial step.
+The pipeline relies on some geographical data which it will try to download as an initial step.  The data will be installed into the `geodata` folder.
 
-In case you need to troubleshoot this, the data is placed into a `geodata/` folder with the prerequisite large geographical data files in.  The needed prerequisite files are:
+In case you need to troubleshoot this, the needed prerequisite files are:
 
 - HbS map by Piel et al.: `2013_Sickle_Haemoglobin_HbS_Allele_Freq_Global_5k_Decompressed.tif` 
 - spatial polygons (countries): `naturalearthdata.Rdata` 
 - country borders (simplified): `ne_110m_admin_0_countries` ,`adm1`, and `adm2` folders containing shape files
 - malaria prevalence (covariate) raster data: `2024_GBD2023_Global_PfPR_2000.tif`
 
-A .zip file of the folder geodata (193 Mb zipped, 2Gb unzipped) is available here:
+A .zip file containing these files (193 Mb zipped, 2Gb unzipped) is available here:
 
 [https://bandgroup.org/resource/12/geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
 
-To install manually, you could use this:
+To install these manually, you could use this:
 ```sh
 cd geodata
 curl -O https://bandgroup.org/resource/12/data/geodata.zip
@@ -76,9 +111,9 @@ rm geodata.zip
 cd ..
 ```
 
-This should be done automatically at the start of the pipeline.
+(But the pipeline should download/install these automatically.)
 
-(Note that the code `geodata::elevation_global()` used in the pipeline will also download elevation data in the folder `geodata/`.)
+Note that the code `geodata::elevation_global()` used in the pipeline will also download elevation data in the folder `geodata/`.
 
 ### Further support
 
