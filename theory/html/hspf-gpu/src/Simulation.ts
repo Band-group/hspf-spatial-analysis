@@ -285,7 +285,6 @@ export class Simulation {
 				}
 				section.appendChild( container ) ;
 				this.comparisons = [] ;
-				let left = 10 ;
 				let countries =  ['Gambia', 'Senegal', 'Mali', 'Ghana', 'Nigeria', 'Cameroon', 'Uganda', 'Democratic Republic of the Congo', 'United Republic of Tanzania', 'Kenya' ] ;
 				interface Genotypes {
 					name: string,
@@ -328,8 +327,7 @@ export class Simulation {
 										'top': 10,
 										'right': 20
 									}
-								},
-								left
+								}
 							)
 						} ) ;
 						// left += 10 ;

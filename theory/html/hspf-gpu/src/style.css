@@ -254,7 +254,14 @@ svg.comparison_display {
 	position: absolute ;
 	bottom: 0px ;
 	color: #dddddd ;
+	left: 10px ;
 } 
+
+@media (min-width: 1360px) {
+	.map_container[genotype="-+"] svg.comparison_display, .map_container[genotype="+-"] svg.comparison_display {
+		left: 250px ;
+	}
+}
 
 span.control-border {
 	background-color: "grey" ;

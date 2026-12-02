@@ -50,8 +50,7 @@ export default class ComparisonDisplay {
 				'top': 20,
 				'right': 20
 			}
-		},
-		left: number
+		}
 	) {
 		this.counts = counts ;
 		this.elt = elt ;
@@ -73,7 +72,7 @@ export default class ComparisonDisplay {
 		let svg = d3.select(this.elt)
 			.attr( 'width', this.geom.width )
 			.attr( 'height', this.geom.height )
-			.attr( 'style', 'left: ' + left + 'px' )
+//			.attr( 'style', 'left: ' + left + 'px' )
 			.attr( 'height', this.geom.height )
 		;
 
