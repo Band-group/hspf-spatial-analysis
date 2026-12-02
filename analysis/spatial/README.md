@@ -31,7 +31,27 @@ and run the snakemake pipeline as follows:
 ./run_pipeline.sh -n
 ```
 
-Note this command will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run.
+Note this command will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run, something like this (abbreviated):
+```
+Job stats:
+job                                               count
+----------------------------------------------  -------
+compile_TMB_code                                      1
+download_and_unpack_geodata                           1
+create_grid                                           5
+fit_hbs_map                                           1
+aggregate_HbS                                         9
+aggregate_pf                                          5
+aggregate_piel                                        1
+fit_hspf_in_areas                                    56
+create_figure1                                        1
+create_figure2                                        1
+plot_hspf                                            36
+summarise_hspf                                       48
+combine_hspf_summaries                                1
+all                                                   1
+total                                               215
+```
 
 To actually run the pipeline, specify a number of cores, e.g.:
 ```sh
