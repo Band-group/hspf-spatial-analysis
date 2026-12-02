@@ -11,12 +11,22 @@ There are also additional scripts which were used to prepare the HbS and Pf geno
 
 ## Running the pipeline
 
-To run the pipeline, first follow the [installation instructions below](#pipeline-installation); then a command like
+To run the pipeline, first `cd` to the spatial directory:
+```r
+cd hspf-spatial-analysis/analysis/spatial
+```
+Install the R package
+```r
+R CMD INSTALL hspfspatial
+```
+
+and run the snakemake pipeline as follows:
+
 ```sh
 ./run_pipeline.sh -n
 ```
 
-This will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run.
+Note this command will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run.
 
 To actually run the pipeline, specify a number of cores, e.g.:
 ```sh
