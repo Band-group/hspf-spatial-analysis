@@ -5,6 +5,7 @@
 # In particular, code changes will not trigger re-runs!
 args="$@"
 snakemake \
+--configfile config/config-main.yaml \
 --rerun-triggers mtime \
 -s master.snakefile \
 ${args}
