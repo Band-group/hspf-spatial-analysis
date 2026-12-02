@@ -4,7 +4,14 @@
 \alias{fit_inla_binomial_model}
 \title{Build the mesh, SPDE, INLA stack, and formula and fit a binomial spatial model.}
 \usage{
-fit_inla_binomial_model(xyt, extpoly, prior, covariate = NULL, verbose = FALSE)
+fit_inla_binomial_model(
+  xyt,
+  extpoly,
+  prior,
+  covariate = NULL,
+  iid = FALSE,
+  verbose = FALSE
+)
 }
 \arguments{
 \item{xyt}{Spatial observation data.}

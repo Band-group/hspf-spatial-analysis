@@ -4,7 +4,7 @@
 \alias{makeinlaformula}
 \title{Construct the model formula for an INLA spatial model with optional covariates.}
 \usage{
-makeinlaformula(covariate = NULL)
+makeinlaformula(covariate = NULL, iid = FALSE)
 }
 \arguments{
 \item{covariate}{Optional data frame of model covariates.}

@@ -18,7 +18,7 @@ generate_raster_maps <- function (predictions, saveraster = FALSE, saverasternam
     savepath = "output/HbSraster/") 
 {
     library(raster)
-    mask <- predictions$prediction_locations$mask
+    mask <- predictions$mask
     pred_val <- raster::getValues(mask)
     w <- is.na(pred_val)
     myraster <- list()
