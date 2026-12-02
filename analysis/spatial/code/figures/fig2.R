@@ -5,6 +5,7 @@ library(ggdist)
 library(patchwork)
 library(MetBrewer)
 library(scales)
+library(hspfspatial)
 library(argparse)
 
 echo <- function(message, ...) {

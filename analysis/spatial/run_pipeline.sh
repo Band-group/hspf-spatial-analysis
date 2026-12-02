@@ -6,6 +6,6 @@
 args="$@"
 snakemake \
 --rerun-triggers mtime \
--s master.snakefile \
+-s master.smk \
 ${args}
 
