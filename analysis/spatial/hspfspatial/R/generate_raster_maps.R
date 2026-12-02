@@ -28,9 +28,8 @@ generate_raster_maps <- function (predictions, saveraster = FALSE, saverasternam
         if (saveraster == TRUE) {
             writeRaster(myraster[[j]], paste0(savepath, saverastername, 
                 "_", j, ".tif"), overwrite = TRUE)
+            message(paste0("++ Raster maps saved as ", savepath, saverastername, "..."))
         }
     }
-    message(paste0("++ Raster maps saved as ", savepath, saverastername, 
-        "..."))
     return(myraster)
 }

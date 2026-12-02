@@ -1,4 +1,6 @@
+# Default config file, if none specified
 configfile: "config/config-main.yaml"
+# Useful helper functions
 include: "rules/functions.snakefile"
 
 print( "++ Welcome to the hs-pf spatial analysis pipeline" )
@@ -94,6 +96,7 @@ rule all:
 			pf_data_version = config['params']['pf_data_version']
 		)
 
+include: "rules/data/geodata.smk"
 include: "rules/grid/master.smk"
 include: "rules/hbs/master.smk"
 include: "rules/pf/master.smk"

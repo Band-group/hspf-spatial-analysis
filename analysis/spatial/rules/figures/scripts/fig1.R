@@ -1,4 +1,5 @@
 library( hspfspatial )
+library( raster )
 
 ################################################################################
 # Figure 1 for manuscript ######################################################
@@ -21,6 +22,10 @@ args = list(
 # Simple echo function to print messages
 echo <- function(message, ...) {
 	cat(sprintf(message, ...))
+}
+
+df2sf <- function(df, coords, crs = 4326) {
+  sf::st_as_sf(df, coords = coords, crs = crs)
 }
 
 # Function to crop and resample a raster (align one raster to another)
@@ -58,10 +63,10 @@ theme_set(theme_minimal(base_family = "sans"))
 ## Loading data
 ################################################################################
 # Load world map at coarse resolution for visualization
-world_sf <- rnaturalearth::ne_countries(returnclass = "sf", scale = 110)
-world_sf <- world_sf[world_sf$sov_a3 != 'ATA', ]
+world_sf  <- rnaturalearth::ne_countries(returnclass = "sf", scale = 110)
+world_sf  <- world_sf[world_sf$sov_a3 != 'ATA', ]
 africa_sf <- world_sf[world_sf$continent == 'Africa', ]
-lakaf_sf = load.entry.from.Rdata( "geodata/naturalearthdata.Rdata", "lakaf_sf" )
+lakaf_sf  = load.entry.from.Rdata( "geodata/naturalearthdata.Rdata", "lakaf_sf" )
 
 # Load HbS predictions from INLA 
 predictions = readRDS(args$HbS_predictions)
@@ -86,18 +91,22 @@ pfsf = df2sf(
 
 ################################################################################
 # Create and save HbS predicted rasters as TIFF files (mean, q25, etc.)
-hbsraster <- generate_raster_maps(predictions, saveraster = FALSE, saverastername = 'HbS', savepath = "maps not saved")
+hbsraster <- generate_raster_maps(predictions, saveraster = FALSE, "", "" )
 
 # Create HbS masked maps for simulation and mapping
 sf::sf_use_s2(FALSE)
 world_border <- suppressMessages(st_union(world_sf))
-malariafilter <- rast( args$pf_prevalence_map )[[1]]	# Use first layer only
+malariafilter <- terra::rast( args$pf_prevalence_map )[[1]]	# Use first layer only
 malariafilter[ malariafilter < 0.001 ] = NA
 malariafilter[ malariafilter > 0.001 ] = 1
 
+print( "HERE:" )
+print( class( malariafilter ))
+print( class( world_sf ))
+print( class( hbsraster ))
 # Crop the malaria filter and apply it to mask HbS rasters to malaria-endemic regions
-malariafilter <- crop_and_resample_raster( malariafilter, world_sf, hbsraster[[1]] )
-hbsmask <- lapply(hbsraster, function(r) r * malariafilter)
+malariafilter <- crop_and_resample_raster( malariafilter, world_sf, terra::rast(hbsraster[[1]]) )
+hbsmask <- lapply(hbsraster, function(r) terra::rast(r) * malariafilter)
 names(hbsmask) <- names(hbsraster)
 
 ################################################################################

@@ -1,6 +1,7 @@
 library( dplyr )
 library( argparse )
 library( scales )
+library( ggplot2 )
 library( hspfspatial )
 
 echo <- function( message, ... ) {

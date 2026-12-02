@@ -42,8 +42,7 @@ generate_diagnostic_plot <- function (xyt, modelfit, predictions, HbSPiel, featu
     library(sf)
     library(ggspatial)
     library(fasterize)
-    myraster <- generate_raster_maps(predictions = predictions, 
-        saveraster = saveraster, saverastername = saverastername)
+    myraster <- generate_raster_maps(predictions = predictions, saveraster = saveraster, saverastername = saverastername)
     b <- raster::brick(myraster)
     b <- raster::crop(b, features$spatialdomain)
     b <- raster::mask(b, features$spatialdomain)
