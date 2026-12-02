@@ -1,12 +1,9 @@
 # Snakemake workflow for `analysis/spatial`
 
-This pipeline is organised into folders containing snakemake files that run various workflows. 
+This folder contains a pipeline to implement the main spatial analysis in our manuscript.
+It is organised into folders containing snakemake files that run various workflows. 
 
-To ease the replication process a master file named **master.snakefile** calls snakefiles to run different modules or group of tasks as follows:
-- [`rules/grid.snakefile`](rules/grid.snakefile): which generates global spatial polygons and grids
-- [`rules/hbs.snakefile`](rules/hbs.snakefile): computes global HbS frequency surfaces using R-INLA.
-- [`rules/hspf.snakefile`](rules/hspf.snakefile): implements the main regression models for *Pf* allele frequencies, as described in the paper
-- [`rules/figures.snakefile`](rules/figures.snakefile): generates figure components for the manusript
+The entry point is `master.snakefile`, which imports the other analysis.
 
 The input HbS data for this pipeline can be found in [`input/cleanHbSdata.csv`](input/cleanHbSdata.csv) and the input *Pf* data can be found in [`input/hbs-pf-v8.sqlite`](input/hbs-pf-v8.sqlite).
 
@@ -49,9 +46,9 @@ To replicate the analysis, you also need to create a `geodata/` folder (excluded
 - country borders (simplified): `ne_110m_admin_0_countries` ,`adm1`, and `adm2` folders containing shape files
 - malaria prevalence (covariate) raster data: `2024_GBD2023_Global_PfPR_2000.tif`
 
-A .zip file of the folder geodata (772 Mb zipped, 1.74 Gb unzipped) is available here:
+A .zip file of the folder geodata (193 Mb zipped, 2Gb unzipped) is available here:
 
-[geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
+[https://bandgroup.org/resource/12/geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
 
 To install, you could use this:
 ```sh
