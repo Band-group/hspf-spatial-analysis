@@ -13,15 +13,30 @@ There are also additional scripts which were used to prepare the HbS and Pf geno
 
 To run the pipeline, first follow the [installation instructions below](#pipeline-installation); then a command like
 ```sh
-snakemake -s master.snakefile --configfile config/config-main.yaml --cores 1
+./run_pipeline.sh -n
 ```
-would run the pipeline using 1 core on your local machine. Note that this command line needs to run inside the subfolder `analysis/spatial/`. See the [snakemake documentation](https://snakemake.readthedocs.io/en/stable/) for other ways to run snakemake.
+
+This will run in snakemake 'dry run' mode - you should see a printout of the jobs that will be run.
+
+To actually run the pipeline, specify a number of cores, e.g.:
+```sh
+./run_pipeline.sh -c1
+```
+
+...which would run the pipeline using 1 core on your local machine. Note that this command line needs to run inside the subfolder `analysis/spatial/`. See the [snakemake documentation](https://snakemake.readthedocs.io/en/stable/) for other ways to run snakemake.
 
 Further pipeline details can be found in [pipeline details](./pipeline.md).
 
 ## Configuration
 
-The master snakefile relies on a configuration file that specifies various aspects of what the pipeline will compute.  The config file used for the main analysis in the paper can be found in [`config/config-main.yaml`](config/config-main.yaml).  This includes choices on: the *Pf* dataset used, hyperparameters of the HbS model, the type and size of the grid cells used, a choice of covariates for HbS and *Pf* models, spatial criteria to select *Pf* data, the *Pf* loci of interest, and spatial domains of analysis. The file [`config/config-main.yaml`](config/config-full.yaml) includes a larger set of specifications required to replicate all results presented in the manuscript and supplementary material.
+The master snakefile relies on a configuration file that specifies various aspects of what the pipeline will compute.  The config file used for the main analysis in the paper can be found in [`config/config-main.yaml`](config/config-main.yaml).  This includes choices on: the *Pf* dataset used, hyperparameters of the HbS model, the type and size of the grid cells used, a choice of covariates for HbS and *Pf* models, spatial criteria to select *Pf* data, the *Pf* loci of interest, and spatial domains of analysis. The file [`config/config-si.yaml`](config/config-si.yaml) includes a larger set of specifications required to replicate all results presented in the manuscript and supplementary material.
+
+To run with a different config, use snakemake directly, e.g.:
+```r
+./run_pipeline.sh --configfile config/config-si.yaml -n
+```
+
+**Warning** It's easy to make configs (like the SI config) that can run a *lot* of jobs.
 
 ## Pipeline installation
 
@@ -39,7 +54,9 @@ Once R is installed, you should be able to install the `hspfspatial` package (in
 
 ### Data prerequisites
 
-To replicate the analysis, you also need to create a `geodata/` folder (excluded from github) in `hspf-spatial-analysis/analysis/spatial/` with the prerequisite large geographical data files in.  The needed prerequisite files are:
+The pipeline relies on some geographical data which it will try to download as an initial step.
+
+In case you need to troubleshoot this, the data is placed into a `geodata/` folder with the prerequisite large geographical data files in.  The needed prerequisite files are:
 
 - HbS map by Piel et al.: `2013_Sickle_Haemoglobin_HbS_Allele_Freq_Global_5k_Decompressed.tif` 
 - spatial polygons (countries): `naturalearthdata.Rdata` 
@@ -50,7 +67,7 @@ A .zip file of the folder geodata (193 Mb zipped, 2Gb unzipped) is available her
 
 [https://bandgroup.org/resource/12/geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
 
-To install, you could use this:
+To install manually, you could use this:
 ```sh
 cd geodata
 curl -O https://bandgroup.org/resource/12/data/geodata.zip
@@ -59,8 +76,12 @@ rm geodata.zip
 cd ..
 ```
 
+This should be done automatically at the start of the pipeline.
+
 (Note that the code `geodata::elevation_global()` used in the pipeline will also download elevation data in the folder `geodata/`.)
 
-Please contact the authors of the paper if you need help to access the data or install the prerequisite R packages.
+### Further support
+
+Please contact Andre Python or Gavin Band if you need help to access the data or install the prerequisite R packages.
 
 
