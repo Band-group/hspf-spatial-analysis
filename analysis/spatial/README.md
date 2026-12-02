@@ -11,12 +11,17 @@ There are also additional scripts which were used to prepare the HbS and Pf geno
 
 ## Running the pipeline
 
-To run the pipeline, first `cd` to the spatial directory:
-```r
+To run the pipeline, makes sure you have cloned this repository:
+```sh
+git clone https://github.com/Band-group/hspf-spatial-analysis.git
+```
+
+Then `cd` to the spatial analysis directory:
+```sh
 cd hspf-spatial-analysis/analysis/spatial
 ```
 Install the R package
-```r
+```sh
 R CMD INSTALL hspfspatial
 ```
 
