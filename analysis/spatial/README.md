@@ -46,7 +46,7 @@ To replicate the analysis, you also need to create a `geodata/` folder (excluded
 - country borders (simplified): `ne_110m_admin_0_countries` ,`adm1`, and `adm2` folders containing shape files
 - malaria prevalence (covariate) raster data: `2024_GBD2023_Global_PfPR_2000.tif`
 
-A .zip file of the folder geodata (193 Mb zipped, 1.74 Gb unzipped) is available here:
+A .zip file of the folder geodata (193 Mb zipped, 2Gb unzipped) is available here:
 
 [https://bandgroup.org/resource/12/geodata.zip](https://bandgroup.org/resource/12/data/geodata.zip)
 
