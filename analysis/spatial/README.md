@@ -16,16 +16,12 @@ For mac users, make sure you have XQuartz installed ([software link](https://git
 Then, if not already installed, install Miniforge (Conda + Mamba) and generate a conda environment to run snakemake as follows:
 ```sh
 mamba create -n snakemake \
-
   -c conda-forge \
-
   -c bioconda \
-
   python=3.12 \
-
   snakemake
 ```
-After having generated the environment, activate it as follows
+After having generated the environment, activate it as follows:
 ```sh
 conda activate snakemake
 ```
@@ -100,7 +96,12 @@ The pipeline has several dependencies which must be installed before use.  Depen
 
 - snakemake (v8 or above)
 - R (we tested this using in version v4.4.0)
-- The R-INLA package (tested using v22.08.24 and v24.12.11) and its dependencies.
+- The R-INLA package (tested using v22.08.24 and v24.12.11) and its dependencies. Note that R-INLA is not on CRAN. It can be installed as follows in R:
+  ```r
+  install.packages("INLA",
+  repos = c(CRAN = "https://cloud.r-project.org",
+  INLA = "https://inla.r-inla-download.org/R/stable")
+  ```
 - The TMB package (tested using v1.9.17)
 - A standard set of packages for geographical modelling, including sf and stars.
 
