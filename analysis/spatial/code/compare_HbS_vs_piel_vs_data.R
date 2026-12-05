@@ -57,6 +57,19 @@ parse_arguments <- function() {
 
 args = parse_arguments()
 
+# output folder to be generated if not there
+dir.create(
+    dirname(args$output),
+    recursive = TRUE,
+    showWarnings = FALSE
+)
+
+dir.create(
+    dirname(args$SI),
+    recursive = TRUE,
+    showWarnings = FALSE
+)
+
 library( sf ); sf::sf_use_s2(FALSE) 
 library( dplyr )
 library( cowplot )
@@ -113,7 +126,7 @@ result$survey_minus_fit = result$survey_S_frequency - result$hbs_fit
 result$survey_minus_piel = result$survey_S_frequency - result$piel_et_al
 print( result %>% filter( !is.na( survey_S_frequency )), n = 20 )
 
-readr::write_tsv( result, args$output )
+readr::write_tsv( result, gzfile( args$output ) )
 
 #####################PLOT#####################
 #plot comparing hbs model, data, and piel et al. (2013) estimates
