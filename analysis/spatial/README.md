@@ -86,7 +86,7 @@ To run with a different config, use snakemake directly, e.g.:
 ./run_pipeline.sh --configfile config/config-si.yaml -n
 ```
 
-**Warning** It's easy to make configs (like the SI config) that can run a *lot* of jobs.
+**Warning** It's easy to make configs (like the SI config) that can run a *lot* of jobs. Note that it takes about 2h00-2h15min to run all operations of the SI config (4386 snakemake steps) on a Apple M5 Max with 16 cores activated (-c16).
 
 ## Pipeline installation
 
