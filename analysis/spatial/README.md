@@ -11,7 +11,26 @@ There are also additional scripts which were used to prepare the HbS and Pf geno
 
 ## Running the pipeline
 
-To run the pipeline, makes sure you have cloned this repository:
+For mac users, make sure you have XQuartz installed ([software link](https://github.com/XQuartz/XQuartz/releases/download/XQuartz-2.8.6/XQuartz-2.8.6.pkg/))
+
+Then, if not already installed, install Miniforge (Conda + Mamba) and generate a conda environment to run snakemake as follows:
+```sh
+mamba create -n snakemake \
+
+  -c conda-forge \
+
+  -c bioconda \
+
+  python=3.12 \
+
+  snakemake
+```
+After having generated the environment, activate it as follows
+```sh
+conda activate snakemake
+```
+
+Then, clone this repository:
 ```sh
 git clone https://github.com/Band-group/hspf-spatial-analysis.git
 ```
