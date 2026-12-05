@@ -26,7 +26,7 @@ Imports:
 	geodata,
 	furrr,
 	ggplot2, 
-        openxlsx,
+    openxlsx,
 	terra,
 	forcats,
 	ggdist,
@@ -41,5 +41,14 @@ Imports:
 	argparse,
 	terra,
 	prismatic,
-	forcats
+	forcats,
+    sn,
+    readr,
+	lwgeom,
+	patchwork,
+	svglite,
+    tidyverse,
+    MetBrewer
+Additional_repositories:
+    https://inla.r-inla-download.org/R/stable
 RoxygenNote: 7.3.2
