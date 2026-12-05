@@ -92,17 +92,17 @@ To run with a different config, use snakemake directly, e.g.:
 
 ### Installing dependencies
 
-The pipeline has several dependencies which must be installed before use.  Dependencies include:
+The pipeline has several dependencies which must be installed before use. Dependencies include:
 
 - snakemake (v8 or above)
-- R (we tested this using in version v4.4.0)
-- The R-INLA package (tested using v22.08.24 and v24.12.11) and its dependencies. Note that R-INLA is not on CRAN. It can be installed as follows in R:
+- R (we tested this using in version v4.4.0 and v4.6.2)
+- The R-INLA package (tested using v22.08.24, v24.12.11, and v26.8.7) and its dependencies. Note that R-INLA is not on CRAN. It can be installed as follows in R:
   ```r
   install.packages("INLA",
   repos = c(CRAN = "https://cloud.r-project.org",
   INLA = "https://inla.r-inla-download.org/R/stable")
   ```
-- The TMB package (tested using v1.9.17)
+- The TMB package (tested using v1.9.17 and v.1.9.25)
 - A standard set of packages for geographical modelling, including sf and stars.
 
 Once R is installed, you should be able to install the `hspfspatial` package (in the top level folder) which will also ensure these prerequisites are in place.  Please make sure that the installation of all R packages was successful before running the pipeline.
